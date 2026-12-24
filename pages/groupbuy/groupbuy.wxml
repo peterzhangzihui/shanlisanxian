@@ -1,0 +1,86 @@
+<view class="page groupbuy-page">
+  <view class="intro">
+    <view class="eyebrow">COMMUNITY GROUP BUY</view>
+    <view class="section-title">山里好物 · 拼团更划算</view>
+    <view class="section-sub">满 {{config.defaultMinCount}} 件成团，成团后送货上门</view>
+  </view>
+
+  <view class="g-list">
+    <view class="g-card" wx:for="{{groupons}}" wx:key="_id">
+      <image class="g-img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+      <view class="g-body">
+        <view class="g-title">{{item.title}}</view>
+        <view class="g-desc">{{item.desc}}</view>
+        <view class="g-price-row">
+          <view class="g-price"><text class="yuan">¥</text>{{item.groupPrice}}<text class="unit">/{{item.unit}}</text></view>
+          <view class="g-origin">原价 ¥{{item.originalPrice}}</view>
+        </view>
+        <view class="g-progress">
+          <view class="g-bar"><view class="g-fill" style="width:{{item.progress}}%"></view></view>
+          <view class="g-meta">
+            <text>已团 {{item.currentCount}} 件 / 满 {{item.minCount}} 件</text>
+            <text class="g-left">{{item.remaining}}</text>
+          </view>
+        </view>
+        <view class="g-actions">
+          <view class="g-delivery"><i-icon name="location" color="muted" size="24" /><text>配送费 ¥{{deliveryFeeText}}</text></view>
+          <view class="btn btn-orange g-join" bindtap="openJoin" data-id="{{item._id}}">立即参团</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 参团弹层 -->
+  <view class="mask" wx:if="{{showJoin}}" bindtap="closeJoin">
+    <view class="join-sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text>确认参团</text>
+        <view class="close" bindtap="closeJoin"><i-icon name="close" color="muted" size="32" /></view>
+      </view>
+
+      <view class="join-goods">
+        <image class="jg-img" src="{{current.imageFileID || current.image}}" mode="aspectFill" />
+        <view class="jg-info">
+          <view class="jg-title">{{current.title}}</view>
+          <view class="jg-price"><text class="yuan">¥</text>{{current.groupPrice}}<text class="unit">/{{current.unit}}</text></view>
+        </view>
+      </view>
+
+      <!-- 数量 -->
+      <view class="field-row">
+        <text class="f-label">购买数量</text>
+        <view class="stepper">
+          <view class="step-btn" bindtap="qtyMinus">−</view>
+          <view class="step-num">{{qty}}</view>
+          <view class="step-btn" bindtap="qtyPlus">+</view>
+        </view>
+      </view>
+
+      <!-- 地址簿 -->
+      <view class="field-row addr-row">
+        <text class="f-label">收货地址</text>
+        <view class="addr-select" bindtap="goAddress">
+          <block wx:if="{{defaultAddress}}">
+            <text class="addr-text">{{defaultAddress.city}} {{defaultAddress.detail}}</text>
+          </block>
+          <text wx:else class="addr-placeholder">请选择收货地址</text>
+          <i-icon name="arrow-right" color="muted" size="26" />
+        </view>
+      </view>
+
+      <!-- 配送费 -->
+      <view class="fee-row">
+        <text class="f-label">配送费</text>
+        <text class="fee-amount">¥{{deliveryFee}}</text>
+      </view>
+
+      <view class="amount-row">
+        <text>合计</text>
+        <text class="amount">¥{{totalAmount}}<text class="amount-tip">（货到付款）</text></text>
+      </view>
+
+      <view class="btn btn-primary join-submit" bindtap="submitJoin">提交参团</view>
+      <view class="join-tip">提交后等待满 {{current.minCount}} 件成团，成团后门店安排配送</view>
+    </view>
+  </view>
+</view>

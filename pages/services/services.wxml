@@ -1,0 +1,33 @@
+<view class="page services-page">
+  <view class="intro">
+    <view class="eyebrow">OUR SERVICES</view>
+    <view class="section-title">山野之间的珍贵滋味</view>
+    <view class="section-sub">每一项服务，都是对自然的敬意</view>
+  </view>
+
+  <view class="list">
+    <view class="svc-card" wx:for="{{services}}" wx:key="_id">
+      <view class="img-wrap">
+        <image class="img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+        <view class="img-tag" wx:if="{{index === 0}}">招牌</view>
+      </view>
+      <view class="body">
+        <view class="row-between">
+          <view class="name">{{item.name}}</view>
+          <view class="price"><text class="yuan">¥</text>{{item.price}}</view>
+        </view>
+        <view class="desc">{{item.desc}}</view>
+        <view class="meta">
+          <view class="meta-item"><i-icon name="clock" color="muted" size="28" /><text>{{item.duration}}分钟</text></view>
+          <view class="meta-item"><i-icon name="user" color="muted" size="28" /><text>每场限{{item.capacity}}人</text></view>
+        </view>
+        <view class="btn btn-primary book-btn" bindtap="goBook" data-id="{{item._id}}">预约此项目</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip">
+    <i-icon name="info" color="muted" size="28" />
+    <text>预约后需商家确认，到店出示预约记录即可</text>
+  </view>
+</view>

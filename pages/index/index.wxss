@@ -1,0 +1,77 @@
+.index-page { background: var(--cream); }
+
+/* 品牌 Banner */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2F6B4F 0%, #24523C 100%);
+  padding: 56rpx 40rpx 120rpx;
+  min-height: 380rpx;
+}
+.hero-deco { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.05); }
+.deco-1 { width: 380rpx; height: 380rpx; right: -120rpx; top: -140rpx; }
+.deco-2 { width: 240rpx; height: 240rpx; right: 60rpx; bottom: -120rpx; }
+.hero-inner { position: relative; z-index: 2; }
+.hero-eyebrow { font-size: 20rpx; letter-spacing: 6rpx; color: #B7D0BD; }
+.hero-title { font-size: 68rpx; font-weight: 800; color: #FFFFFF; margin-top: 10rpx; letter-spacing: 4rpx; }
+.hero-slogan { font-size: 28rpx; color: #E8F0E9; margin-top: 12rpx; letter-spacing: 2rpx; }
+.hero-tags { display: flex; margin-top: 30rpx; }
+.hero-tag {
+  font-size: 22rpx; color: #FFFFFF; padding: 8rpx 20rpx;
+  border: 1rpx solid rgba(255,255,255,0.35); border-radius: 100rpx; margin-right: 14rpx;
+}
+.hero-leaf {
+  position: absolute; right: -30rpx; bottom: 10rpx;
+  width: 280rpx; height: 220rpx; opacity: 0.18; z-index: 1;
+}
+
+/* 预约 CTA */
+.container { margin-top: -60rpx; position: relative; z-index: 3; }
+.book-cta {
+  background: #FFFFFF; border-radius: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(47,107,79,0.12);
+  padding: 30rpx 32rpx; display: flex; align-items: center; justify-content: space-between;
+}
+.cta-title { font-size: 34rpx; font-weight: 700; color: #2B2B2B; }
+.cta-sub { font-size: 22rpx; color: #9A9A9A; margin-top: 6rpx; }
+.cta-btn {
+  display: flex; align-items: center;
+  background: #2F6B4F; color: #FFFFFF;
+  padding: 18rpx 24rpx; border-radius: 100rpx; font-size: 26rpx; font-weight: 600;
+}
+
+/* 卖点三宫格 */
+.features { display: flex; margin-top: 28rpx; background: #FFFFFF; border-radius: 20rpx; padding: 32rpx 10rpx; box-shadow: var(--shadow); }
+.feature { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.feature-icon {
+  width: 84rpx; height: 84rpx; border-radius: 50%; background: #E8F0E9;
+  display: flex; align-items: center; justify-content: center;
+}
+.feature-title { font-size: 26rpx; font-weight: 600; color: #2B2B2B; margin-top: 16rpx; }
+.feature-desc { font-size: 20rpx; color: #9A9A9A; margin-top: 4rpx; }
+
+/* 区块标题 */
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 44rpx 4rpx 24rpx; }
+.more { display: flex; align-items: center; font-size: 24rpx; color: #9A9A9A; }
+
+/* 服务卡片 */
+.service-list { display: flex; flex-direction: column; }
+.service-card {
+  display: flex; background: #FFFFFF; border-radius: 20rpx; padding: 20rpx;
+  margin-bottom: 20rpx; box-shadow: var(--shadow);
+}
+.service-img { width: 200rpx; height: 160rpx; border-radius: 14rpx; flex-shrink: 0; background: #F0F4F0; }
+.service-info { flex: 1; min-width: 0; padding: 6rpx 0 6rpx 24rpx; display: flex; flex-direction: column; }
+.service-name { font-size: 30rpx; font-weight: 700; color: #2B2B2B; }
+.service-desc { font-size: 22rpx; color: #9A9A9A; margin-top: 8rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.service-meta { display: flex; align-items: baseline; margin-top: auto; }
+.price { font-size: 36rpx; font-weight: 700; color: #D9A05B; }
+.yuan { font-size: 24rpx; }
+.dot { color: #D8D8D8; margin: 0 12rpx; }
+
+/* 门店信息 */
+.shop-card { background: #FFFFFF; border-radius: 20rpx; padding: 28rpx; margin-top: 16rpx; box-shadow: var(--shadow); }
+.shop-head { display: flex; align-items: center; margin-bottom: 20rpx; }
+.shop-name { font-size: 30rpx; font-weight: 700; color: #2B2B2B; margin-left: 10rpx; }
+.shop-row { display: flex; align-items: center; font-size: 24rpx; color: #6B6B6B; margin-top: 16rpx; }
+.shop-row text { margin-left: 12rpx; }

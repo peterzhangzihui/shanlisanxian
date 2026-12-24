@@ -1,0 +1,61 @@
+.groupbuy-page { padding-bottom: 60rpx; }
+.intro { padding: 40rpx 36rpx 24rpx; }
+.intro .section-title { margin-top: 10rpx; }
+
+.g-list { padding: 0 28rpx; }
+.g-card { background: #fff; border-radius: 20rpx; overflow: hidden; margin-bottom: 28rpx; box-shadow: var(--shadow); }
+.g-img { width: 100%; height: 280rpx; background: #F0F4F0; }
+.g-body { padding: 24rpx; }
+.g-title { font-size: 32rpx; font-weight: 700; color: var(--ink); }
+.g-desc { font-size: 24rpx; color: var(--ink2); margin-top: 8rpx; line-height: 1.5; }
+.g-price-row { display: flex; align-items: baseline; margin-top: 14rpx; }
+.g-price { font-size: 44rpx; font-weight: 800; color: var(--orange); }
+.yuan { font-size: 26rpx; }
+.unit { font-size: 22rpx; color: var(--ink3); font-weight: 400; }
+.g-origin { font-size: 24rpx; color: var(--ink3); text-decoration: line-through; margin-left: 16rpx; }
+
+.g-progress { margin-top: 20rpx; }
+.g-bar { height: 14rpx; background: #EDEDEA; border-radius: 7rpx; overflow: hidden; }
+.g-fill { height: 100%; background: linear-gradient(90deg, #D9A05B, #E8B979); border-radius: 7rpx; }
+.g-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10rpx; font-size: 22rpx; color: var(--ink3); }
+.g-left { color: var(--orange); font-weight: 600; }
+
+.g-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 20rpx; }
+.g-delivery { display: flex; align-items: center; font-size: 22rpx; color: var(--ink3); }
+.g-delivery text { margin-left: 6rpx; }
+.g-join { height: 72rpx; padding: 0 40rpx; font-size: 26rpx; }
+
+/* 参团弹层 */
+.mask { position: fixed; inset: 0; z-index: 100; background: rgba(20,32,26,.5); display: flex; align-items: flex-end; }
+.join-sheet { width: 100%; background: #fff; border-radius: 32rpx 32rpx 0 0; padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom)); animation: rise .25s ease-out; }
+@keyframes rise { from { transform: translateY(60rpx); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; font-size: 32rpx; font-weight: 700; color: var(--ink); }
+.close { padding: 8rpx; }
+
+.join-goods { display: flex; margin: 24rpx 0; }
+.jg-img { width: 140rpx; height: 140rpx; border-radius: 12rpx; flex-shrink: 0; }
+.jg-info { flex: 1; padding-left: 20rpx; display: flex; flex-direction: column; justify-content: center; }
+.jg-title { font-size: 30rpx; font-weight: 700; color: var(--ink); }
+.jg-price { font-size: 36rpx; font-weight: 700; color: var(--orange); margin-top: 8rpx; }
+
+.field-row { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 0; border-bottom: 1rpx solid var(--line); }
+.f-label { font-size: 27rpx; color: var(--ink); }
+.stepper { display: flex; align-items: center; }
+.step-btn { width: 52rpx; height: 52rpx; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30rpx; }
+.step-num { min-width: 60rpx; text-align: center; font-size: 30rpx; font-weight: 600; }
+
+.addr-row { align-items: center; }
+.addr-select { display: flex; align-items: center; }
+.addr-text { font-size: 26rpx; color: var(--ink); max-width: 360rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.addr-placeholder { font-size: 26rpx; color: var(--ink3); }
+
+.fee-row { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 0; border-bottom: 1rpx solid var(--line); }
+.fee-amount { font-size: 27rpx; color: var(--ink); }
+
+.amount-row { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 0; }
+.amount-row text { font-size: 28rpx; color: var(--ink); }
+.amount { font-size: 40rpx !important; font-weight: 800; color: var(--orange) !important; }
+.amount-tip { font-size: 22rpx; color: var(--ink3); font-weight: 400; margin-left: 8rpx; }
+
+.join-submit { height: 88rpx; margin-top: 8rpx; }
+.join-tip { text-align: center; font-size: 22rpx; color: var(--ink3); margin-top: 16rpx; }

@@ -1,0 +1,33 @@
+<view class="page records-page">
+  <!-- 状态筛选 -->
+  <view class="tabs">
+    <view class="tab {{filter === item.key ? 'active' : ''}}"
+          wx:for="{{filters}}" wx:key="key" bindtap="switchTab" data-key="{{item.key}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="list" wx:if="{{list.length > 0}}">
+    <view class="rec-card" wx:for="{{list}}" wx:key="_id">
+      <view class="rec-head">
+        <view class="rec-service">
+          <view class="rec-mark"><i-icon name="basket" color="green" size="34" /></view>
+          <text>{{item.serviceName}}</text>
+        </view>
+        <view class="status {{'status-' + item.status}}">{{statusText[item.status]}}</view>
+      </view>
+      <view class="divider"></view>
+      <view class="rec-info">
+        <view class="rec-row"><i-icon name="calendar" color="muted" size="30" /><text>{{item.date}}</text></view>
+        <view class="rec-row"><i-icon name="clock" color="muted" size="30" /><text>{{item.timeSlot}}</text></view>
+      </view>
+      <view class="rec-foot">
+        <text class="rec-time">提交于 {{item.createTimeStr}}</text>
+        <view class="cancel-btn" wx:if="{{item.status === 'pending' || item.status === 'confirmed'}}"
+              bindtap="cancel" data-id="{{item._id}}">取消预约</view>
+      </view>
+    </view>
+  </view>
+
+  <empty wx:else title="暂无预约记录" desc="去挑选一项山珍体验吧" />
+</view>

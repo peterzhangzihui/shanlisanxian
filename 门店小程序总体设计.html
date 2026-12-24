@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>山里三鲜 · 预约 + 点餐 + 社区团购 总体设计</title>
+<style>
+  :root{
+    --green:#2F6B4F;--green-deep:#24523C;--green-light:#8BA888;--green-pale:#E8F0E9;
+    --cream:#F5F3EC;--orange:#D9A05B;--ink:#2B2B2B;--ink2:#6B6B6B;--ink3:#9A9A9A;--line:#ECEAE3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1a14;color:#2b2b2b;padding:40px 20px 80px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+
+  .doc-head{color:#fff;margin-bottom:36px;}
+  .doc-head h1{font-size:32px;letter-spacing:2px;font-weight:700;}
+  .doc-head .sub{color:#9fc4ab;font-size:14px;margin-top:10px;letter-spacing:1px;}
+  .doc-head .badges{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+  .doc-head .b{font-size:11px;color:#dceade;border:1px solid #3c5a49;border-radius:20px;padding:5px 12px;}
+
+  .sec{background:#fff;border-radius:16px;padding:30px 34px;margin-bottom:20px;box-shadow:0 6px 24px rgba(0,0,0,.35);}
+  .sec h2{font-size:22px;font-weight:800;color:var(--green);margin-bottom:6px;letter-spacing:1px;}
+  .sec h2 .en{font-size:12px;color:var(--ink3);font-weight:400;margin-left:8px;letter-spacing:2px;}
+  .sec h3{font-size:16px;font-weight:700;color:var(--ink);margin:22px 0 10px;}
+  .sec p{font-size:14px;color:var(--ink2);line-height:1.9;}
+  .sec .lead{font-size:15px;color:var(--ink);line-height:1.9;}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+  th{background:var(--green-pale);color:var(--green);text-align:left;padding:10px 14px;font-weight:700;}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink2);line-height:1.7;vertical-align:top;}
+  td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+  code{background:#F2F5F2;color:var(--green-deep);padding:2px 7px;border-radius:5px;font-size:12px;font-family:Consolas,Monaco,monospace;}
+
+  .pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;}
+  .p-green{background:var(--green-pale);color:var(--green);}
+  .p-orange{background:#FBEFD9;color:#B87A2E;}
+  .p-gray{background:#F0F0F0;color:var(--ink2);}
+  .p-new{background:var(--orange);color:#fff;}
+
+  .note{background:#FBF6EC;border-left:4px solid var(--orange);border-radius:8px;padding:14px 18px;font-size:13px;color:#8a6534;line-height:1.8;margin:14px 0;}
+  .note b{color:#7a5520;}
+  .note.red{background:#FBF0EE;border-left-color:#C05B4B;color:#8a4a40;}
+  .note.red b{color:#7a3520;}
+
+  .ia{display:flex;gap:14px;margin:16px 0;flex-wrap:wrap;}
+  .ia-node{background:var(--green);color:#fff;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;}
+  .ia-node span{font-size:10px;font-weight:400;opacity:.8;margin-top:3px;}
+  .ia-arrow{color:var(--ink3);font-size:20px;align-self:center;}
+
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;}
+  .flow .step{background:var(--green-pale);color:var(--green);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;}
+  .flow .arrow{color:var(--ink3);}
+
+  .mock-row{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap;margin:20px 0;}
+  .mock-cell{display:flex;flex-direction:column;align-items:center;}
+  .mock-label{color:var(--ink2);font-size:13px;margin-bottom:12px;font-weight:600;}
+  .phone{width:300px;height:610px;background:#fff;border-radius:40px;overflow:hidden;border:8px solid #1c2620;box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;position:relative;}
+  .status{height:30px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:11px;font-weight:600;flex-shrink:0;}
+  .status .si{display:flex;gap:4px;align-items:center;}
+  .status .bar{width:14px;height:8px;border:1.5px solid #2b2b2b;border-radius:3px;position:relative;}
+  .status .bar::after{content:'';position:absolute;left:1px;top:1px;bottom:1px;width:70%;background:#2b2b2b;border-radius:1px;}
+  .status .dot{width:6px;height:6px;border-radius:50%;background:#2b2b2b;}
+  .nav{height:42px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;}
+  .screen{flex:1;overflow:hidden;background:var(--cream);}
+  .tabbar{height:52px;background:#fff;border-top:1px solid var(--line);display:flex;flex-shrink:0;}
+  .tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9a9a9a;font-size:9px;}
+  .tb img{width:18px;height:18px;}
+  .tb.on{color:var(--green);font-weight:600;}
+
+  /* 点餐菜单 mockup */
+  .menu-shop{background:linear-gradient(135deg,#2F6B4F,#24523C);color:#fff;padding:16px 14px;}
+  .menu-shop .n{font-size:15px;font-weight:700;}.menu-shop .s{font-size:9px;opacity:.8;margin-top:3px;}
+  .menu-body{display:flex;height:calc(100% - 70px);}
+  .cats{width:82px;background:#fff;overflow:hidden;flex-shrink:0;}
+  .cat{padding:13px 8px;font-size:12px;color:var(--ink2);text-align:center;border-left:3px solid transparent;}
+  .cat.on{background:var(--cream);color:var(--green);font-weight:700;border-left-color:var(--green);}
+  .dishes{flex:1;overflow:hidden;padding:0 10px 70px;}
+  .dish{display:flex;background:#fff;border-radius:10px;padding:8px;margin-bottom:8px;box-shadow:0 2px 8px rgba(47,107,79,.06);}
+  .dish img{width:68px;height:68px;border-radius:8px;flex-shrink:0;}
+  .dish .di{flex:1;min-width:0;padding:2px 8px;}
+  .dish .dn{font-size:12px;font-weight:700;}.dish .dd{font-size:9px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dish .dp{font-size:13px;font-weight:700;color:var(--orange);margin-top:4px;}
+  .dish .add{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:auto;flex-shrink:0;}
+  .cartbar{position:absolute;left:12px;right:12px;bottom:60px;height:44px;background:var(--green);border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;}
+  .cartbar .c{font-size:12px;}.cartbar .p{font-size:13px;font-weight:700;}
+
+  /* 团购 mockup */
+  .glist{padding:14px;}
+  .gcard{background:#fff;border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 10px rgba(47,107,79,.07);}
+  .gcard img{width:100%;height:110px;display:block;}
+  .gcard .gb{padding:12px;}
+  .gcard .gt{font-size:15px;font-weight:700;}
+  .gcard .gpr{display:flex;align-items:baseline;margin-top:6px;}
+  .gcard .gp{font-size:18px;font-weight:700;color:var(--orange);}.gcard .op{font-size:11px;color:var(--ink3);text-decoration:line-through;margin-left:8px;}
+  .gcard .gmeta{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:10px;color:var(--ink3);}
+  .gbar{height:8px;background:#EDEDEA;border-radius:4px;margin-top:9px;overflow:hidden;}
+  .gbar .fill{height:100%;background:var(--orange);border-radius:4px;width:72%;}
+  .gcard .join{display:flex;align-items:center;justify-content:center;height:34px;background:var(--green);color:#fff;border-radius:17px;font-size:12px;font-weight:600;margin-top:11px;}
+
+  /* 订单 mockup */
+  .subtab{display:flex;background:#fff;border-bottom:1px solid var(--line);}
+  .subtab .st{flex:1;text-align:center;font-size:13px;color:var(--ink2);padding:11px 0;position:relative;}
+  .subtab .st.on{color:var(--green);font-weight:700;}
+  .subtab .st.on::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:26px;height:3px;border-radius:3px;background:var(--green);}
+  .olist{padding:12px 14px;}
+  .ocard{background:#fff;border-radius:11px;padding:12px;margin-bottom:9px;box-shadow:0 2px 8px rgba(47,107,79,.06);}
+  .ocard .oh{display:flex;align-items:center;justify-content:space-between;}
+  .ocard .ono{font-size:10px;color:var(--ink3);}
+  .ocard .ost{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;}
+  .ost-pending{background:#FBEFD9;color:#B87A2E;}.ost-confirmed{background:var(--green-pale);color:var(--green);}.ost-deliver{background:#E7F0FB;color:#3A6BB5;}
+  .ocard .items{font-size:11px;color:var(--ink2);margin-top:8px;line-height:1.7;}
+  .ocard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--ink3);}
+  .ocard .foot .total{color:var(--ink);font-weight:700;}
+  .ocard .foot .total b{color:var(--orange);font-size:14px;}
+
+  ul{margin:8px 0 8px 20px;}
+  li{font-size:14px;color:var(--ink2);line-height:2;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-head">
+    <h1>山里三鲜 · 预约 + 点餐 + 社区团购 总体设计</h1>
+    <div class="sub">原生态珍稀山里食材门店 · 三功能小程序整体规划</div>
+    <div class="badges">
+      <span class="b">预约（保留）</span>
+      <span class="b">点餐（点餐 + 自取）</span>
+      <span class="b">社区团购（商家直营）</span>
+      <span class="b">满件数成团</span>
+      <span class="b">送货上门 · 货到付款</span>
+      <span class="b">含配送费（粤内）</span>
+      <span class="b">收货地址簿</span>
+      <span class="b">外卖配送二期</span>
+    </div>
+  </div>
+
+  <!-- 1. 定位 -->
+  <div class="sec">
+    <h2>一、项目定位<span class="en">POSITION</span></h2>
+    <p class="lead">门店小程序承载三个并列的消费能力：<b>预约到店</b>、<b>点餐</b>、<b>社区团购</b>。三者共享用户登录、门店信息与云基础设施，各自有独立的业务流程与订单，最终统一汇入一个「订单中心」查询。</p>
+    <div class="note"><b>设计原则</b>：三功能共用登录/门店/云底座，业务各自独立、互不耦合；视觉统一沿用山野绿体系；第一版克制（团购无在线支付、点餐无外卖），保证可落地。</div>
+  </div>
+
+  <!-- 2. 功能架构 -->
+  <div class="sec">
+    <h2>二、功能架构<span class="en">ARCHITECTURE</span></h2>
+    <div class="grid2">
+      <div>
+        <h3>顾客端（小程序）</h3>
+        <table>
+          <tr><td>菜单浏览 + 购物车 + 下单</td><td>点餐核心（预约预点/到店即点/自取）</td></tr>
+          <tr><td>团购浏览 + 参团</td><td>团购列表、进度、下单填收货信息</td></tr>
+          <tr><td>预约（保留）</td><td>选服务/日期/时段</td></tr>
+          <tr><td>订单中心</td><td>预约/点餐/团购三类订单统一查询</td></tr>
+          <tr><td>个人中心（保留）</td><td>登录、概览、管理入口</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>管理端（新增/扩展）</h3>
+        <table>
+          <tr><td>菜品分类/菜品管理</td><td>增删改、上下架、售罄、图片</td></tr>
+          <tr><td>点餐订单管理</td><td>接单/备餐/完成/取消</td></tr>
+          <tr><td>团购发布与管理</td><td>开团、设价、起件数、截止时间、看进度</td></tr>
+          <tr><td>团购订单管理</td><td>待成团/待配送/配送中/完成</td></tr>
+          <tr><td>预约管理（保留）</td><td>现有功能不变</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 信息架构 -->
+  <div class="sec">
+    <h2>三、信息架构与 tabBar<span class="en">IA &amp; TABBAR</span></h2>
+    <p>加入团购后，一级功能变为 6 个（首页/点餐/预约/团购/订单/我的），而 tabBar 最多 5 个，需合并。</p>
+    <h3>最终方案（已确认 · 5 个 tab）</h3>
+    <div class="ia">
+      <div class="ia-node">首页<span>品牌/入口</span></div><div class="ia-arrow">›</div>
+      <div class="ia-node">点餐<span>菜单+购物车</span></div><div class="ia-arrow">›</div>
+      <div class="ia-node">预约<span>选服务/时段</span></div><div class="ia-arrow">›</div>
+      <div class="ia-node">团购<span>团购列表</span></div><div class="ia-arrow">›</div>
+      <div class="ia-node">我的<span>登录/管理/订单</span></div>
+    </div>
+    <table>
+      <tr><th style="width:160px">调整</th><th>说明</th></tr>
+      <tr><td>「预约」保留 tab</td><td>预约仍是一级入口，不移到首页</td></tr>
+      <tr><td>新增「团购」tab</td><td>团购列表一级入口</td></tr>
+      <tr><td>「订单」并入「我的」</td><td>「我的」页内新增「我的订单」入口，聚合「预约 / 点餐 / 团购」三类订单</td></tr>
+      <tr><td>「服务」tab</td><td>并入首页与预约流程，不占 tab</td></tr>
+    </table>
+    <div class="note">最终 tabBar：<b>首页 / 点餐 / 预约 / 团购 / 我的</b>。订单中心作为「我的」页的子入口，三类订单（预约/点餐/团购）统一查询。</div>
+  </div>
+
+  <!-- 4. 界面布局 -->
+  <div class="sec">
+    <h2>四、界面布局<span class="en">LAYOUT</span></h2>
+    <div class="mock-row">
+      <div class="mock-cell">
+        <div class="mock-label">点餐（菜单）页 · 新增</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><div class="si"><div class="bar"></div><div class="dot"></div></div></div>
+          <div class="nav">点餐</div>
+          <div class="screen">
+            <div class="menu-shop"><div class="n">山里三鲜</div><div class="s">原生态珍稀山里食材 · 现点现做</div></div>
+            <div class="menu-body">
+              <div class="cats"><div class="cat on">招牌</div><div class="cat">菌菇类</div><div class="cat">时令山菜</div><div class="cat">山珍礼盒</div><div class="cat">汤羹</div></div>
+              <div class="dishes">
+                <div class="dish"><img src="images/services/mushroom.png" /><div class="di"><div class="dn">松茸炖鸡</div><div class="dd">林间松茸配土鸡，慢炖入味</div><div class="dp">¥128</div></div><div class="add">+</div></div>
+                <div class="dish"><img src="images/services/leaf.png" /><div class="di"><div class="dn">凉拌蕨菜</div><div class="dd">时令山野菜，清脆爽口</div><div class="dp">¥38</div></div><div class="add">+</div></div>
+                <div class="dish"><img src="images/services/basket.png" /><div class="di"><div class="dn">山珍拼盘</div><div class="dd">多款珍稀食材尝鲜拼盘</div><div class="dp">¥88</div></div><div class="add">+</div></div>
+              </div>
+            </div>
+            <div class="cartbar"><span class="c">购物车 · 2件</span><span class="p">合计 ¥166</span></div>
+          </div>
+          <div class="tabbar">
+            <div class="tb"><img src="images/icons/home.png" />首页</div>
+            <div class="tb on"><img src="images/icons/basket-green.svg" />点餐</div>
+            <div class="tb"><img src="images/icons/package.png" />团购</div>
+            <div class="tb"><img src="images/icons/records.png" />订单</div>
+            <div class="tb"><img src="images/icons/profile.png" />我的</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mock-cell">
+        <div class="mock-label">团购页 · 新增</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><div class="si"><div class="bar"></div><div class="dot"></div></div></div>
+          <div class="nav">社区团购</div>
+          <div class="screen">
+            <div class="glist">
+              <div class="gcard">
+                <img src="images/services/mushroom.png" />
+                <div class="gb">
+                  <div class="gt">本周山里土鸡 3斤装</div>
+                  <div class="gpr"><span class="gp">¥168</span><span class="op">¥228</span></div>
+                  <div class="gbar"><div class="fill" style="width:72%"></div></div>
+                  <div class="gmeta"><span>已团 36 件 / 满 50 件成团</span><span>剩 2 天</span></div>
+                  <div class="join">立即参团</div>
+                </div>
+              </div>
+              <div class="gcard">
+                <img src="images/services/basket.png" />
+                <div class="gb">
+                  <div class="gt">山珍菌菇礼盒团</div>
+                  <div class="gpr"><span class="gp">¥268</span><span class="op">¥398</span></div>
+                  <div class="gbar"><div class="fill" style="width:40%"></div></div>
+                  <div class="gmeta"><span>已团 20 件 / 满 50 件成团</span><span>剩 3 天</span></div>
+                  <div class="join">立即参团</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tb"><img src="images/icons/home.png" />首页</div>
+            <div class="tb"><img src="images/icons/basket.png" />点餐</div>
+            <div class="tb on"><img src="images/icons/package-green.svg" />团购</div>
+            <div class="tb"><img src="images/icons/records.png" />订单</div>
+            <div class="tb"><img src="images/icons/profile.png" />我的</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mock-cell">
+        <div class="mock-label">订单中心 · 三标签</div>
+        <div class="phone">
+          <div class="status"><span>9:41</span><div class="si"><div class="bar"></div><div class="dot"></div></div></div>
+          <div class="nav">订单</div>
+          <div class="screen">
+            <div class="subtab"><div class="st">预约</div><div class="st">点餐</div><div class="st on">团购</div></div>
+            <div class="olist">
+              <div class="ocard">
+                <div class="oh"><span class="ono">团购单 GB20261216001</span><span class="ost ost-pending">待成团</span></div>
+                <div class="items">山里土鸡 3斤装 ×2</div>
+                <div class="foot"><span>收货：张先生 · 幸福小区3栋</span><span class="total">合计 <b>¥336</b></span></div>
+              </div>
+              <div class="ocard">
+                <div class="oh"><span class="ono">团购单 GB20261214002</span><span class="ost ost-deliver">配送中</span></div>
+                <div class="items">山珍菌菇礼盒团 ×1</div>
+                <div class="foot"><span>收货：李女士 · 阳光花园</span><span class="total">合计 <b>¥268</b></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tb"><img src="images/icons/home.png" />首页</div>
+            <div class="tb"><img src="images/icons/basket.png" />点餐</div>
+            <div class="tb"><img src="images/icons/package.png" />团购</div>
+            <div class="tb on"><img src="images/icons/records-active.svg" />订单</div>
+            <div class="tb"><img src="images/icons/profile.png" />我的</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 交互 -->
+  <div class="sec">
+    <h2>五、核心交互流程<span class="en">FLOW</span></h2>
+
+    <h3>点餐：预约预点 / 到店即点（同前）</h3>
+    <div class="flow">
+      <div class="step">选入口</div><span class="arrow">→</span>
+      <div class="step">菜单加购</div><span class="arrow">→</span>
+      <div class="step">下单</div><span class="arrow">→</span>
+      <div class="step">商家接单</div><span class="arrow">→</span>
+      <div class="step">备餐</div><span class="arrow">→</span>
+      <div class="step">完成</div>
+    </div>
+
+    <h3>团购：从开团到货到付款</h3>
+    <div class="flow">
+      <div class="step">商家开团</div><span class="arrow">→</span>
+      <div class="step">用户参团（填收货）</div><span class="arrow">→</span>
+      <div class="step">满件数自动成团</div><span class="arrow">→</span>
+      <div class="step">商家备货配送</div><span class="arrow">→</span>
+      <div class="step">送货上门 · 货到付款</div><span class="arrow">→</span>
+      <div class="step">确认完成</div>
+    </div>
+
+    <h3>团购状态机</h3>
+    <div class="flow">
+      <div class="step" style="background:#FBEFD9;color:#B87A2E;">进行中 ongoing</div><span class="arrow">→满件数→</span>
+      <div class="step">已成团 success</div>
+      <span class="arrow">→截止未满→</span>
+      <div class="step" style="background:#F0F0F0;color:#6B6B6B;">未成团 fail（自动取消）</div>
+    </div>
+    <div class="flow">
+      <div class="step" style="background:#FBEFD9;color:#B87A2E;">待成团 pending</div><span class="arrow">→</span>
+      <div class="step">待配送 confirmed</div><span class="arrow">→</span>
+      <div class="step" style="background:#E7F0FB;color:#3A6BB5;">配送中 delivering</div><span class="arrow">→</span>
+      <div class="step">已完成 completed</div>
+    </div>
+
+    <h3>成团逻辑（满件数即成团）</h3>
+    <ul>
+      <li>用户每次参团，团购的 <code>currentCount</code> 累加件数。</li>
+      <li>当 <code>currentCount ≥ minCount</code>，团购自动转「已成团」，相关订单转「待配送」。</li>
+      <li>到截止时间仍未满件数，团购转「未成团」，相关订单自动取消并通知用户。</li>
+      <li>成团判定用云函数 + 事务保证并发安全（同预约人数上限的处理方式）。</li>
+    </ul>
+  </div>
+
+  <!-- 6. 数据模型 -->
+  <div class="sec">
+    <h2>六、数据模型（新增集合）<span class="en">DATA MODEL</span></h2>
+    <p>在现有 <code>users / services / appointments / admins / config</code> 基础上，共新增 6 个集合。</p>
+
+    <h3><code>categories</code> 菜品分类</h3>
+    <table><tr><td>字段</td><td>name · sort · status</td></tr></table>
+
+    <h3><code>dishes</code> 菜品</h3>
+    <table><tr><td>字段</td><td>categoryId · name · desc · price · image · imageFileID · unit · tags · sort · status · soldOut</td></tr></table>
+
+    <h3><code>orders</code> 点餐订单</h3>
+    <table>
+      <tr><th>字段</th><th>说明</th></tr>
+      <tr><td>orderNo / _openid</td><td>订单号 / 下单用户</td></tr>
+      <tr><td>source</td><td><code>appointment</code> / <code>dinein</code> / <code>takeout</code></td></tr>
+      <tr><td>appointmentId</td><td>预约预点时关联预约ID</td></tr>
+      <tr><td>items</td><td>[ { dishId, name, price, qty } ]</td></tr>
+      <tr><td>itemCount / totalPrice / remark / status / createTime</td><td>件数/合计/备注/状态/时间</td></tr>
+    </table>
+
+    <h3><code>groupons</code> 团购活动</h3>
+    <table>
+      <tr><th>字段</th><th>说明</th></tr>
+      <tr><td>title / desc</td><td>团购标题 / 描述</td></tr>
+      <tr><td>image / imageFileID</td><td>商品图（云存储）</td></tr>
+      <tr><td>originalPrice / groupPrice</td><td>原价 / 团购价</td></tr>
+      <tr><td>unit</td><td>单位（斤/份/只）</td></tr>
+      <tr><td>minCount / currentCount</td><td>起团件数 / 当前已团件数</td></tr>
+      <tr><td>deadline</td><td>截止时间</td></tr>
+      <tr><td>status</td><td>ongoing / success / fail / ended</td></tr>
+    </table>
+
+    <h3><code>config</code> 全局配置（新增配送费规则）</h3>
+    <table>
+      <tr><th>字段</th><th>说明</th></tr>
+      <tr><td>defaultMinCount</td><td>默认起团件数 = 5（每个团购可单独覆盖）</td></tr>
+      <tr><td>deliveryFees</td><td>按城市定价：[ { city, fee } ]，如深圳 5 元、广州 10 元等</td></tr>
+      <tr><td>deliveryScope</td><td>覆盖范围 = 广东省内（下单时校验地址省份）</td></tr>
+    </table>
+
+    <h3><code>groupOrders</code> 团购订单</h3>
+    <table>
+      <tr><th>字段</th><th>说明</th></tr>
+      <tr><td>grouponId / grouponTitle</td><td>关联团购</td></tr>
+      <tr><td>_openid / qty</td><td>用户 / 件数</td></tr>
+      <tr><td>amount / deliveryFee</td><td>商品金额 / 配送费</td></tr>
+      <tr><td>receiverName / receiverPhone / receiverAddress</td><td>收货人 / 电话 / 地址</td></tr>
+      <tr><td>status</td><td>pending / confirmed / delivering / completed / cancelled</td></tr>
+      <tr><td>createTime</td><td>下单时间</td></tr>
+    </table>
+
+    <h3><code>addresses</code> 收货地址簿</h3>
+    <table>
+      <tr><th>字段</th><th>说明</th></tr>
+      <tr><td>_openid</td><td>所属用户</td></tr>
+      <tr><td>name / phone</td><td>收货人 / 电话</td></tr>
+      <tr><td>province / city / detail</td><td>省 / 市 / 详细地址（用于覆盖范围校验）</td></tr>
+      <tr><td>isDefault</td><td>是否默认地址</td></tr>
+    </table>
+
+    <div class="note">购物车仍存本地 Storage。团购无在线支付，下单即记录、货到付款，故订单金额仅作应付参考、线下结算。配送覆盖范围（深圳周边 / 广东省内）在下单时对地址的省/市做校验，省外地址提示「暂不支持，请线下联系门店」。</div>
+  </div>
+
+  <!-- 7. 视觉规范 -->
+  <div class="sec">
+    <h2>七、视觉设计规范<span class="en">VISUAL</span></h2>
+    <ul>
+      <li><b>配色</b>：完全沿用山野绿 <code>#2F6B4F</code> + 米白底 <code>#F5F3EC</code> + 暖橙点缀 <code>#D9A05B</code>，三功能视觉统一。</li>
+      <li><b>点餐</b>：左侧分类 + 右侧菜品列表；菜品卡图+名+简介+价格；售罄置灰；底部悬浮购物车。</li>
+      <li><b>团购</b>：卡片式列表，团购价暖橙突出、原价划线；进度条展示「已团 X / 满 Y 件」；倒计时/截止时间；「立即参团」主按钮。</li>
+      <li><b>订单</b>：三类订单统一卡片，状态徽章延续预约体系，新增「配送中」用浅蓝。</li>
+      <li><b>图标</b>：继续统一线性 SVG，不新增 Emoji。团购用「礼盒/包裹」图标。</li>
+    </ul>
+  </div>
+
+  <!-- 8. 分期与评估 -->
+  <div class="sec">
+    <h2>八、实施分期与工作量评估<span class="en">PLAN</span></h2>
+    <h3>第一期（本期交付）</h3>
+    <table>
+      <tr><td>点餐</td><td>菜单 + 购物车 + 下单 + 订单页（预约/点餐子标签）</td></tr>
+      <tr><td>团购</td><td>团购列表 + 参团下单（收货信息）+ 团购订单管理</td></tr>
+      <tr><td>管理端</td><td>菜品管理 + 团购发布/管理 + 点餐/团购订单管理</td></tr>
+      <tr><td>云服务</td><td>新增 order / groupon 云函数，6 个集合，图片上传</td></tr>
+    </table>
+    <h3>第二期（后续）</h3>
+    <table>
+      <tr><td>外卖配送</td><td>扩展为省外配送或独立外卖体系（当前团购仅覆盖广东省内）</td></tr>
+      <tr><td>团长分销</td><td>团长角色、佣金结算、邀请关系</td></tr>
+      <tr><td>在线支付</td><td>升级企业主体 + 微信支付商户号</td></tr>
+      <tr><td>菜品规格</td><td>口味/加料等多规格选项</td></tr>
+    </table>
+    <h3>评估结论</h3>
+    <ul>
+      <li>改动规模：<b>较大</b>（三功能 + 订单中心 + 管理端三套管理 + 云函数/集合），建议按「点餐 → 团购 → 订单中心整合」的顺序分期开发，每期可独立验收。</li>
+      <li>关键约束已明确：团购走「货到付款」，规避个人主体不能在线支付的限制；无团长角色，避免分销复杂度。</li>
+      <li>全部业务参数已确认（起团件数 5、按城市配送费、地址簿、示例数据），可进入开发。</li>
+    </ul>
+    <div class="note"><b>已确认的业务规则</b>：①预约保留独立 tab；②送货上门收取配送费，<b>按城市定价</b>（深圳/广州等各自不同），覆盖广东省内，省外走线下沟通；③团购收货地址做「地址簿」，保存常用地址；④默认<b> 5 件起订</b>（每个团购可单独覆盖）；⑤菜品/团购分类名称先采用示例数据，后续在管理端修改。</div>
+  </div>
+
+</div>
+</body>
+</html>

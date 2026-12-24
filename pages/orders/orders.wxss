@@ -1,0 +1,23 @@
+.orders-page { padding: 0 28rpx 60rpx; }
+
+.type-tabs { display: flex; background: #fff; border-radius: 16rpx; margin: 24rpx 0; padding: 8rpx; box-shadow: var(--shadow); }
+.type-tab { flex: 1; text-align: center; padding: 18rpx 0; font-size: 27rpx; color: var(--ink2); border-radius: 12rpx; }
+.type-tab.on { background: var(--green-pale); color: var(--green); font-weight: 700; }
+
+.list { display: flex; flex-direction: column; }
+.card { background: #fff; border-radius: 18rpx; padding: 26rpx; margin-bottom: 20rpx; box-shadow: var(--shadow); }
+.card-head { display: flex; align-items: center; justify-content: space-between; }
+.card-title { display: flex; align-items: center; font-size: 30rpx; font-weight: 700; color: var(--ink); }
+.card-title text { margin-left: 12rpx; }
+.card-items { font-size: 25rpx; color: var(--ink2); margin-top: 14rpx; line-height: 1.7; }
+.card-meta { display: flex; align-items: center; font-size: 25rpx; color: var(--ink2); margin-top: 14rpx; }
+.card-meta text { margin-left: 10rpx; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18rpx; }
+.total { font-size: 30rpx; font-weight: 700; color: var(--orange); }
+
+.status { font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 100rpx; font-weight: 600; }
+.status-pending { color: #B87A2E; background: #FBEFD9; }
+.status-confirmed { color: var(--green); background: var(--green-pale); }
+.status-completed { color: var(--green-light); background: #EDF2EC; }
+.status-cancelled { color: var(--ink3); background: #F0F0F0; }
+.status-delivering { color: #3A6BB5; background: #E7F0FB; }

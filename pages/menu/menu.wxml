@@ -1,0 +1,87 @@
+<view class="page menu-page">
+  <!-- 门店头 -->
+  <view class="shop-head">
+    <view class="shop-name">山里三鲜</view>
+    <view class="shop-slogan">原生态珍稀山里食材 · 现点现做</view>
+  </view>
+
+  <!-- 主体：左侧分类 + 右侧菜品 -->
+  <view class="menu-body">
+    <scroll-view class="cats" scroll-y>
+      <view class="cat {{activeCat === item._id ? 'on' : ''}}"
+            wx:for="{{categories}}" wx:key="_id" bindtap="pickCat" data-id="{{item._id}}">
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <scroll-view class="dishes" scroll-y>
+      <view class="dish" wx:for="{{filteredDishes}}" wx:key="_id">
+        <image class="dish-img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+        <view class="dish-info">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-desc">{{item.desc}}</view>
+          <view class="dish-bottom">
+            <view class="dish-price"><text class="yuan">¥</text>{{item.price}}<text class="unit">/{{item.unit}}</text></view>
+            <view class="stepper" wx:if="{{cartQty[item._id] > 0}}">
+              <view class="step-btn" catchtap="minus" data-id="{{item._id}}" data-name="{{item.name}}" data-price="{{item.price}}">−</view>
+              <view class="step-num">{{cartQty[item._id]}}</view>
+              <view class="step-btn" catchtap="plus" data-id="{{item._id}}" data-name="{{item.name}}" data-price="{{item.price}}">+</view>
+            </view>
+            <view class="add-btn" wx:else catchtap="plus" data-id="{{item._id}}" data-name="{{item.name}}" data-price="{{item.price}}">+</view>
+          </view>
+        </view>
+      </view>
+      <view class="list-end">— 已经到底啦 —</view>
+    </scroll-view>
+  </view>
+
+  <!-- 悬浮购物车 -->
+  <view class="cart-bar" bindtap="openCart">
+    <view class="cart-left">
+      <view class="cart-icon">
+        <i-icon name="basket" color="white" size="34" />
+        <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+      </view>
+      <view class="cart-info">
+        <view class="cart-total" wx:if="{{cartCount > 0}}">¥{{cartAmount}}</view>
+        <view class="cart-tip">{{cartCount > 0 ? '已选 ' + cartCount + ' 件' : '未选购商品'}}</view>
+      </view>
+    </view>
+    <view class="cart-go {{cartCount > 0 ? 'active' : ''}}" catchtap="openCart">去下单</view>
+  </view>
+
+  <!-- 购物车弹层 -->
+  <view class="mask" wx:if="{{showCart}}" bindtap="closeCart">
+    <view class="cart-sheet" catchtap="noop">
+      <view class="sheet-head">
+        <text>已选商品</text>
+        <view class="clear" bindtap="clearCart"><i-icon name="trash" color="muted" size="28" /></view>
+      </view>
+      <scroll-view class="sheet-list" scroll-y>
+        <view class="sheet-item" wx:for="{{cartList}}" wx:key="id">
+          <view class="sheet-name">{{item.name}}</view>
+          <view class="sheet-price">¥{{item.price}}</view>
+          <view class="stepper">
+            <view class="step-btn" catchtap="minus" data-id="{{item.id}}">−</view>
+            <view class="step-num">{{item.qty}}</view>
+            <view class="step-btn" catchtap="plus" data-id="{{item.id}}">+</view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="sheet-foot">
+        <view class="remark-row">
+          <text class="remark-label">备注</text>
+          <input class="remark-input" placeholder="口味偏好等（选填）" value="{{remark}}" bindinput="onRemark" />
+        </view>
+        <view class="source-row">
+          <text class="source-label">用餐方式</text>
+          <view class="source-options">
+            <view class="source-opt {{source === 'dinein' ? 'on' : ''}}" bindtap="pickSource" data-s="dinein">到店堂食</view>
+            <view class="source-opt {{source === 'takeout' ? 'on' : ''}}" bindtap="pickSource" data-s="takeout">到店自取</view>
+          </view>
+        </view>
+        <view class="btn btn-primary submit" bindtap="submit">确认下单 · ¥{{cartAmount}}</view>
+      </view>
+    </view>
+  </view>
+</view>

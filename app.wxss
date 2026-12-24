@@ -1,0 +1,133 @@
+/* ============================================================
+   山里三鲜 · 全局设计规范
+   主色 #2F6B4F 山野绿 / 浅绿 #8BA888 / 背景 #F5F3EC 米白
+   点缀 #D9A05B 暖橙 / 统一圆角与柔和阴影
+   ============================================================ */
+
+page {
+  --green: #2F6B4F;
+  --green-deep: #24523C;
+  --green-light: #8BA888;
+  --green-pale: #E8F0E9;
+  --cream: #F5F3EC;
+  --orange: #D9A05B;
+  --ink: #2B2B2B;
+  --ink-2: #6B6B6B;
+  --ink-3: #9A9A9A;
+  --line: #ECEAE3;
+  --card: #FFFFFF;
+  --radius: 20rpx;
+  --shadow: 0 8rpx 30rpx rgba(47, 107, 79, 0.06);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, image, button, input, textarea { box-sizing: border-box; }
+
+/* ---------- 布局容器 ---------- */
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+.container { padding: 24rpx 28rpx; }
+.row { display: flex; align-items: center; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.col { display: flex; flex-direction: column; }
+.flex1 { flex: 1; }
+.center { display: flex; align-items: center; justify-content: center; }
+.text-center { text-align: center; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28rpx;
+}
+
+/* ---------- 标题 ---------- */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.section-sub {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  margin-top: 6rpx;
+}
+.eyebrow {
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  line-height: 1;
+}
+.btn::after { border: none; }
+.btn-primary {
+  background: var(--green);
+  color: #FFFFFF;
+}
+.btn-primary:active { background: var(--green-deep); }
+.btn-ghost {
+  background: var(--green-pale);
+  color: var(--green);
+}
+.btn-orange {
+  background: var(--orange);
+  color: #FFFFFF;
+}
+.btn[disabled] {
+  background: #D8D8D8 !important;
+  color: #FFFFFF !important;
+  opacity: 1;
+}
+
+/* ---------- 标签徽章 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+.tag-green { background: var(--green-pale); color: var(--green); }
+.tag-orange { background: #FBEFD9; color: #B87A2E; }
+.tag-gray { background: #F0F0F0; color: var(--ink-2); }
+
+/* ---------- 状态色 ---------- */
+.status-pending { color: #B87A2E; }
+.status-confirmed { color: var(--green); }
+.status-cancelled { color: var(--ink-3); }
+.status-completed { color: var(--green-light); }
+
+/* ---------- 分割线 ---------- */
+.divider { height: 1rpx; background: var(--line); margin: 20rpx 0; }
+
+/* ---------- 通用文字 ---------- */
+.muted { color: var(--ink-2); }
+.tiny { font-size: 22rpx; color: var(--ink-3); }
+.bold { font-weight: 700; }
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+
+/* ---------- 安全区 ---------- */
+.safe-bottom { padding-bottom: calc(40rpx + env(safe-area-inset-bottom)); }

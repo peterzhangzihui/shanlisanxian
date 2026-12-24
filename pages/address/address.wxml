@@ -1,0 +1,46 @@
+<view class="page address-page">
+  <view class="addr-list" wx:if="{{addresses.length > 0}}">
+    <view class="addr-card {{item.isDefault ? 'default' : ''}}" wx:for="{{addresses}}" wx:key="_id">
+      <view class="addr-main" bindtap="pick" data-id="{{item._id}}">
+        <view class="addr-info">
+          <view class="addr-name-row">
+            <text class="addr-name">{{item.name}}</text>
+            <text class="addr-phone">{{item.phone}}</text>
+            <view class="default-tag" wx:if="{{item.isDefault}}">默认</view>
+          </view>
+          <view class="addr-detail">{{item.province}} {{item.city}} {{item.detail}}</view>
+        </view>
+        <view class="addr-ops">
+          <view class="op" catchtap="edit" data-id="{{item._id}}"><i-icon name="edit" color="green" size="30" /></view>
+          <view class="op" catchtap="remove" data-id="{{item._id}}"><i-icon name="trash" color="muted" size="30" /></view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <view class="empty-icon"><i-icon name="location" color="muted" size="60" /></view>
+    <view class="empty-text">暂无收货地址</view>
+  </view>
+
+  <view class="btn btn-primary add-btn" bindtap="openEditor">+ 新增收货地址</view>
+
+  <!-- 编辑弹层 -->
+  <view class="mask" wx:if="{{showEditor}}" bindtap="closeEditor">
+    <view class="editor" catchtap="noop">
+      <view class="ed-head">
+        <text>{{editingId ? '编辑地址' : '新增地址'}}</text>
+        <view class="ed-close" bindtap="closeEditor"><i-icon name="close" color="muted" size="30" /></view>
+      </view>
+      <view class="ed-field"><text class="ed-label">收货人</text><input class="ed-input" placeholder="姓名" value="{{form.name}}" bindinput="onField" data-k="name" /></view>
+      <view class="ed-field"><text class="ed-label">电话</text><input class="ed-input" type="number" placeholder="手机号" value="{{form.phone}}" bindinput="onField" data-k="phone" /></view>
+      <view class="ed-field"><text class="ed-label">省份</text><input class="ed-input" placeholder="如：广东省" value="{{form.province}}" bindinput="onField" data-k="province" /></view>
+      <view class="ed-field"><text class="ed-label">城市</text><input class="ed-input" placeholder="如：深圳市" value="{{form.city}}" bindinput="onField" data-k="city" /></view>
+      <view class="ed-field"><text class="ed-label">详细地址</text><input class="ed-input" placeholder="街道、小区、门牌号" value="{{form.detail}}" bindinput="onField" data-k="detail" /></view>
+      <view class="ed-switch">
+        <text>设为默认地址</text>
+        <switch checked="{{form.isDefault}}" bindchange="onDefault" color="#2F6B4F" />
+      </view>
+      <view class="btn btn-primary ed-save" bindtap="save">保存</view>
+    </view>
+  </view>
+</view>

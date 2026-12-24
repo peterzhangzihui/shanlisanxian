@@ -1,0 +1,30 @@
+.address-page { padding: 24rpx 28rpx 160rpx; }
+.addr-list { display: flex; flex-direction: column; }
+.addr-card { background: #fff; border-radius: 16rpx; margin-bottom: 18rpx; box-shadow: var(--shadow); border: 2rpx solid transparent; }
+.addr-card.default { border-color: var(--green); }
+.addr-main { display: flex; align-items: center; justify-content: space-between; padding: 26rpx; }
+.addr-info { flex: 1; min-width: 0; }
+.addr-name-row { display: flex; align-items: center; }
+.addr-name { font-size: 30rpx; font-weight: 700; color: var(--ink); }
+.addr-phone { font-size: 26rpx; color: var(--ink2); margin-left: 16rpx; }
+.default-tag { font-size: 20rpx; color: var(--green); background: var(--green-pale); padding: 4rpx 12rpx; border-radius: 20rpx; margin-left: 16rpx; }
+.addr-detail { font-size: 24rpx; color: var(--ink3); margin-top: 10rpx; line-height: 1.5; }
+.addr-ops { display: flex; }
+.op { width: 64rpx; height: 64rpx; display: flex; align-items: center; justify-content: center; }
+
+.empty { display: flex; flex-direction: column; align-items: center; padding: 120rpx 0; }
+.empty-icon { width: 140rpx; height: 140rpx; border-radius: 50%; background: #EDEDEA; display: flex; align-items: center; justify-content: center; }
+.empty-text { font-size: 26rpx; color: var(--ink3); margin-top: 24rpx; }
+
+.add-btn { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(30rpx + env(safe-area-inset-bottom)); }
+
+.mask { position: fixed; inset: 0; z-index: 100; background: rgba(20,32,26,.5); display: flex; align-items: flex-end; }
+.editor { width: 100%; background: #fff; border-radius: 32rpx 32rpx 0 0; padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom)); animation: rise .25s ease-out; }
+@keyframes rise { from { transform: translateY(60rpx); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.ed-head { display: flex; align-items: center; justify-content: space-between; font-size: 32rpx; font-weight: 700; color: var(--ink); margin-bottom: 20rpx; }
+.ed-close { padding: 8rpx; }
+.ed-field { display: flex; align-items: center; background: #F7F7F4; border-radius: 14rpx; padding: 0 24rpx; height: 88rpx; margin-bottom: 18rpx; }
+.ed-label { font-size: 26rpx; color: var(--ink2); width: 150rpx; flex-shrink: 0; }
+.ed-input { flex: 1; font-size: 27rpx; color: var(--ink); }
+.ed-switch { display: flex; align-items: center; justify-content: space-between; padding: 10rpx 4rpx 20rpx; font-size: 27rpx; color: var(--ink); }
+.ed-save { height: 88rpx; }

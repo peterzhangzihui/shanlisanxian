@@ -1,0 +1,79 @@
+<view class="page booking-page">
+  <!-- 步骤指示 -->
+  <view class="steps">
+    <view class="step {{currentStep >= 1 ? 'active' : ''}}">
+      <view class="step-dot">1</view><text>选服务</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step {{currentStep >= 2 ? 'active' : ''}}">
+      <view class="step-dot">2</view><text>选日期</text>
+    </view>
+    <view class="step-line"></view>
+    <view class="step {{currentStep >= 3 ? 'active' : ''}}">
+      <view class="step-dot">3</view><text>选时段</text>
+    </view>
+  </view>
+
+  <!-- 步骤1：选择服务 -->
+  <view class="section" wx:if="{{currentStep === 1}}">
+    <view class="section-head"><view class="section-title">选择服务项目</view></view>
+    <view class="pick-list">
+      <view class="pick-item {{serviceId === item._id ? 'selected' : ''}}"
+            wx:for="{{services}}" wx:key="_id" bindtap="pickService" data-id="{{item._id}}">
+        <image class="pick-img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+        <view class="pick-info">
+          <view class="pick-name">{{item.name}}</view>
+          <view class="pick-desc">{{item.desc}}</view>
+          <view class="pick-price"><text class="yuan">¥</text>{{item.price}}</view>
+        </view>
+        <view class="check" wx:if="{{serviceId === item._id}}"><i-icon name="check" color="white" size="26" /></view>
+      </view>
+    </view>
+    <view class="btn btn-primary bottom-btn {{serviceId ? '' : 'disabled'}}" bindtap="nextToDate">下一步</view>
+  </view>
+
+  <!-- 步骤2：选择日期 -->
+  <view class="section" wx:if="{{currentStep === 2}}">
+    <view class="section-head"><view class="section-title">选择到店日期</view></view>
+    <view class="date-grid">
+      <view class="date-item {{date === item.date ? 'selected' : ''}}"
+            wx:for="{{days}}" wx:key="date" bindtap="pickDate" data-date="{{item.date}}">
+        <view class="date-week">{{item.week}}</view>
+        <view class="date-day">{{item.day}}</view>
+        <view class="date-month">{{item.month}}月</view>
+      </view>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-ghost prev" bindtap="prevStep">上一步</view>
+      <view class="btn btn-primary next {{date ? '' : 'disabled'}}" bindtap="nextToTime">下一步</view>
+    </view>
+  </view>
+
+  <!-- 步骤3：选择时段并提交 -->
+  <view class="section" wx:if="{{currentStep === 3}}">
+    <view class="summary card">
+      <view class="summary-row"><text class="summary-label">服务项目</text><text class="summary-value">{{selectedService.name}}</text></view>
+      <view class="summary-row"><text class="summary-label">到店日期</text><text class="summary-value">{{dateLabel}}</text></view>
+      <view class="divider"></view>
+      <view class="section-title slot-title">选择时段</view>
+      <view class="slot-grid">
+        <view class="slot {{timeSlot === item.t ? 'selected' : ''}} {{item.full ? 'full' : ''}}"
+              wx:for="{{slotList}}" wx:key="t" bindtap="pickSlot" data-t="{{item.t}}">
+          <view class="slot-time">{{item.t}}</view>
+          <view class="slot-rest" wx:if="{{!item.full}}">余{{item.rest}}位</view>
+          <view class="slot-rest" wx:else>已满</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="notice">
+      <i-icon name="info" color="muted" size="28" />
+      <text>提交后预约状态为“待确认”，商家确认后生效。你可在预约记录中查看或取消。</text>
+    </view>
+
+    <view class="btn-row">
+      <view class="btn btn-ghost prev" bindtap="prevStep">上一步</view>
+      <view class="btn btn-orange next {{canSubmit ? '' : 'disabled'}}" bindtap="submit">确认预约</view>
+    </view>
+  </view>
+</view>

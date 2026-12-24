@@ -1,0 +1,31 @@
+.records-page { padding: 0 28rpx 60rpx; }
+
+.tabs { display: flex; padding: 24rpx 0 20rpx; }
+.tab {
+  flex: 1; text-align: center; font-size: 26rpx; color: #6B6B6B;
+  padding: 14rpx 0; position: relative;
+}
+.tab.active { color: #2F6B4F; font-weight: 700; }
+.tab.active::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 48rpx; height: 6rpx; border-radius: 6rpx; background: #2F6B4F;
+}
+
+.list { display: flex; flex-direction: column; }
+.rec-card { background: #FFFFFF; border-radius: 20rpx; padding: 28rpx; margin-bottom: 20rpx; box-shadow: var(--shadow); }
+.rec-head { display: flex; align-items: center; justify-content: space-between; }
+.rec-service { display: flex; align-items: center; font-size: 30rpx; font-weight: 700; color: #2B2B2B; }
+.rec-mark { width: 60rpx; height: 60rpx; border-radius: 16rpx; background: #E8F0E9; display: flex; align-items: center; justify-content: center; margin-right: 16rpx; }
+.status { font-size: 24rpx; font-weight: 600; padding: 6rpx 16rpx; border-radius: 100rpx; background: #F5F5F5; }
+.status-pending { color: #B87A2E; background: #FBEFD9; }
+.status-confirmed { color: #2F6B4F; background: #E8F0E9; }
+.status-cancelled { color: #9A9A9A; background: #F0F0F0; }
+.status-completed { color: #8BA888; background: #EDF2EC; }
+
+.rec-info { margin-top: 8rpx; }
+.rec-row { display: flex; align-items: center; font-size: 26rpx; color: #6B6B6B; margin-top: 14rpx; }
+.rec-row text { margin-left: 12rpx; }
+
+.rec-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; }
+.rec-time { font-size: 22rpx; color: #B0B0B0; }
+.cancel-btn { font-size: 24rpx; color: #C05B4B; padding: 10rpx 24rpx; border: 1rpx solid #EAD3CF; border-radius: 100rpx; }

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>山里三鲜 · 小程序界面预览</title>
+<style>
+  :root{
+    --green:#2F6B4F;--green-deep:#24523C;--green-light:#8BA888;--green-pale:#E8F0E9;
+    --cream:#F5F3EC;--orange:#D9A05B;--ink:#2B2B2B;--ink2:#6B6B6B;--ink3:#9A9A9A;--line:#ECEAE3;
+    --shadow:0 4px 16px rgba(47,107,79,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#0f1a14;color:#2B2B2B;padding:40px 20px 80px;
+  }
+  .top{max-width:1180px;margin:0 auto 44px;text-align:center;color:#fff;}
+  .top h1{font-size:30px;letter-spacing:2px;font-weight:700;}
+  .top .sub{color:#9fc4ab;font-size:14px;margin-top:10px;letter-spacing:1px;}
+  .top .note{color:#7fa089;font-size:12px;margin-top:16px;line-height:1.8;}
+  .grid{
+    max-width:1180px;margin:0 auto;display:grid;
+    grid-template-columns:repeat(3,1fr);gap:38px 30px;align-items:start;
+  }
+  .cell{display:flex;flex-direction:column;align-items:center;}
+  .label{color:#cfe3d4;font-size:14px;margin-bottom:14px;font-weight:600;letter-spacing:1px;}
+  .label span{color:#7fa089;font-weight:400;margin-left:6px;}
+
+  /* 手机外壳 */
+  .phone{
+    width:320px;height:660px;background:#fff;border-radius:44px;overflow:hidden;
+    border:9px solid #1c2620;box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 0 0 2px #2b382f;
+    position:relative;display:flex;flex-direction:column;
+  }
+  .status{
+    height:34px;background:#fff;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;font-size:12px;font-weight:600;color:#2B2B2B;flex-shrink:0;position:relative;z-index:5;
+  }
+  .status .icons{display:flex;gap:5px;align-items:center;}
+  .status .bar{width:16px;height:9px;border:1.5px solid #2B2B2B;border-radius:3px;position:relative;}
+  .status .bar::after{content:'';position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:#2B2B2B;border-radius:1px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:#2B2B2B;}
+  .wifi{width:12px;height:9px;border:1.5px solid #2B2B2B;border-bottom:none;border-radius:8px 8px 0 0;}
+  .nav{
+    height:44px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:600;flex-shrink:0;position:relative;
+  }
+  .nav .back{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:flex;}
+  .nav .back img{width:18px;height:18px;}
+  .screen{flex:1;overflow:hidden;background:var(--cream);position:relative;}
+
+  /* tabbar */
+  .tabbar{
+    height:56px;background:#fff;border-top:1px solid var(--line);display:flex;flex-shrink:0;
+    padding-bottom:4px;
+  }
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9A9A9A;font-size:10px;}
+  .tab img{width:20px;height:20px;}
+  .tab.on{color:var(--green);font-weight:600;}
+
+  /* 通用 */
+  .ic{width:22px;height:22px;display:block;}
+  .ic-s{width:15px;height:15px;display:block;}
+  .row{display:flex;align-items:center;}
+  .between{display:flex;align-items:center;justify-content:space-between;}
+  .card{background:#fff;border-radius:12px;box-shadow:var(--shadow);}
+  .muted{color:var(--ink2);}.tiny{font-size:11px;color:var(--ink3);}
+  .green{color:var(--green);}.orange{color:var(--orange);}
+  .divider{height:1px;background:var(--line);margin:10px 0;}
+  .status{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;}
+  .st-pending{color:#B87A2E;background:#FBEFD9;}.st-confirmed{color:var(--green);background:var(--green-pale);}
+  .st-cancelled{color:var(--ink3);background:#F0F0F0;}.st-completed{color:var(--green-light);background:#EDF2EC;}
+  .st-delivering{color:#2F6B4F;background:#E8F0E9;}
+
+  /* ===== 首页 ===== */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2F6B4F,#24523C);padding:26px 20px 44px;height:184px;}
+  .hero .d1,.hero .d2{position:absolute;border-radius:50%;background:rgba(255,255,255,.05);}
+  .hero .d1{width:190px;height:190px;right:-60px;top:-70px;}
+  .hero .d2{width:120px;height:120px;right:30px;bottom:-60px;}
+  .hero .eye{font-size:9px;letter-spacing:3px;color:#B7D0BD;}
+  .hero .title{font-size:34px;font-weight:800;color:#fff;margin-top:6px;letter-spacing:2px;}
+  .hero .slogan{font-size:13px;color:#E8F0E9;margin-top:6px;letter-spacing:1px;}
+  .hero .tags{display:flex;margin-top:14px;}
+  .hero .tag{font-size:10px;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:3px 10px;margin-right:7px;}
+  .hero .leaf{position:absolute;right:-16px;bottom:-6px;width:140px;height:110px;opacity:.18;}
+  .home-body{padding:0 14px;margin-top:-30px;position:relative;z-index:2;}
+  .cta{background:#fff;border-radius:13px;box-shadow:0 8px 22px rgba(47,107,79,.14);padding:15px 16px;display:flex;align-items:center;justify-content:space-between;}
+  .cta .t1{font-size:16px;font-weight:700;}.cta .t2{font-size:10px;color:var(--ink3);margin-top:4px;}
+  .cta .btn{display:flex;align-items:center;gap:3px;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:9px 12px;border-radius:20px;}
+  .cta .btn img{width:14px;height:14px;}
+  .feat{display:flex;background:#fff;border-radius:12px;padding:15px 4px;margin-top:14px;box-shadow:var(--shadow);}
+  .feat .f{flex:1;display:flex;flex-direction:column;align-items:center;}
+  .feat .fi{width:40px;height:40px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;}
+  .feat .fi img{width:23px;height:23px;}
+  .feat .ft{font-size:12px;font-weight:600;margin-top:8px;}.feat .fd{font-size:9px;color:var(--ink3);margin-top:2px;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin:20px 2px 12px;}
+  .sec-head .st{font-size:16px;font-weight:700;}.sec-head .ss{font-size:10px;color:var(--ink3);margin-top:3px;}
+  .sec-head .more{display:flex;align-items:center;font-size:10px;color:var(--ink3);}
+  .sec-head .more img{width:12px;height:12px;}
+  .svc{display:flex;background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .svc img{width:96px;height:78px;border-radius:8px;flex-shrink:0;}
+  .svc .info{flex:1;min-width:0;padding:3px 0 3px 12px;display:flex;flex-direction:column;}
+  .svc .nm{font-size:14px;font-weight:700;}
+  .svc .ds{font-size:10px;color:var(--ink3);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .svc .pr{font-size:18px;font-weight:700;color:var(--orange);margin-top:auto;}
+  .svc .pr i{font-size:11px;font-style:normal;}
+  .shop{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .shop .sh{display:flex;align-items:center;margin-bottom:10px;}
+  .shop .sh img{width:18px;height:18px;}.shop .sh text{font-size:14px;font-weight:700;margin-left:6px;}
+  .shop .sr{display:flex;align-items:center;font-size:11px;color:var(--ink2);margin-top:8px;}
+  .shop .sr img{width:14px;height:14px;}.shop .sr span{margin-left:7px;}
+
+  /* ===== 服务页 ===== */
+  .intro{padding:20px 18px 12px;}
+  .intro .eye{font-size:9px;letter-spacing:2px;color:var(--green);font-weight:600;}
+  .intro .t{font-size:20px;font-weight:700;margin-top:6px;}.intro .s{font-size:11px;color:var(--ink3);margin-top:4px;}
+  .svc-list{padding:0 14px;}
+  .scard{background:#fff;border-radius:13px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);}
+  .scard .imgw{position:relative;height:130px;}
+  .scard .imgw img{width:100%;height:100%;display:block;}
+  .scard .badge{position:absolute;left:12px;top:12px;background:var(--orange);color:#fff;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:600;}
+  .scard .body{padding:14px;}
+  .scard .nm{font-size:17px;font-weight:700;}.scard .pr{font-size:19px;font-weight:700;color:var(--orange);}.scard .pr i{font-size:11px;font-style:normal;}
+  .scard .ds{font-size:11px;color:var(--ink2);margin-top:7px;line-height:1.5;}
+  .scard .meta{display:flex;margin-top:10px;}
+  .scard .mi{display:flex;align-items:center;font-size:11px;color:var(--ink2);margin-right:18px;}
+  .scard .mi img{width:14px;height:14px;}.scard .mi span{margin-left:5px;}
+  .scard .book{height:36px;background:var(--green);color:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin-top:13px;}
+  .tip{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink3);padding:0 20px;margin-top:4px;}
+  .tip img{width:14px;height:14px;margin-right:5px;}
+
+  /* ===== 预约页 ===== */
+  .steps{display:flex;align-items:center;padding:22px 24px 18px;}
+  .step{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--ink3);}
+  .step .d{width:24px;height:24px;border-radius:50%;background:#E6E6E6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-bottom:5px;}
+  .step.on{color:var(--green);}.step.on .d{background:var(--green);}
+  .step.on2{color:var(--green);}
+  .step-line{flex:1;height:2px;background:#E6E6E6;margin:0 12px 16px;}
+  .sec{padding:0 14px;}
+  .sec .h{font-size:16px;font-weight:700;margin:6px 2px 14px;}
+  .sum{background:#fff;border-radius:13px;padding:16px;box-shadow:var(--shadow);}
+  .sum .r{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;}
+  .sum .lbl{color:var(--ink3);}.sum .val{font-weight:600;}
+  .sum .st{font-size:15px;font-weight:700;margin:6px 0 12px;}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .slot{background:#F7F8F5;border-radius:9px;padding:11px 0;text-align:center;}
+  .slot .tm{font-size:14px;font-weight:700;}
+  .slot .rs{font-size:9px;color:var(--ink3);margin-top:3px;}
+  .slot.sel{background:var(--green);}.slot.sel .tm,.slot.sel .rs{color:#fff;}
+  .slot.full{opacity:.5;}
+  .notice{display:flex;gap:6px;font-size:10px;color:var(--ink3);line-height:1.6;margin:14px 2px;}
+  .notice img{width:14px;height:14px;flex-shrink:0;}
+  .btnrow{display:flex;gap:12px;margin-top:16px;}
+  .btnrow .b{height:42px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;}
+  .btnrow .prev{flex:1;background:var(--green-pale);color:var(--green);}
+  .btnrow .next{flex:1.6;background:var(--orange);color:#fff;}
+
+  /* ===== 记录页 ===== */
+  .tabs{display:flex;padding:14px 0 10px;}
+  .tabs .tb{flex:1;text-align:center;font-size:12px;color:var(--ink2);padding:8px 0;position:relative;}
+  .tabs .tb.on{color:var(--green);font-weight:700;}
+  .tabs .tb.on::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:22px;height:3px;border-radius:3px;background:var(--green);}
+  .rec-list{padding:0 14px;}
+  .rec{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .rec .h{display:flex;align-items:center;justify-content:space-between;}
+  .rec .nm{display:flex;align-items:center;font-size:14px;font-weight:700;}
+  .rec .mk{width:30px;height:30px;border-radius:8px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;margin-right:8px;}
+  .rec .mk img{width:17px;height:17px;}
+  .rec .info{margin-top:8px;}
+  .rec .ir{display:flex;align-items:center;font-size:12px;color:var(--ink2);margin-top:7px;}
+  .rec .ir img{width:14px;height:14px;}.rec .ir span{margin-left:7px;}
+  .rec .foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;}
+  .rec .cancel{font-size:11px;color:#C05B4B;border:1px solid #EAD3CF;border-radius:20px;padding:5px 12px;}
+
+  /* ===== 我的 ===== */
+  .uhero{background:linear-gradient(135deg,#2F6B4F,#24523C);padding:28px 20px 42px;display:flex;align-items:center;position:relative;overflow:hidden;}
+  .uhero .d{position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.05);right:-50px;top:-70px;}
+  .uhero .av{width:58px;height:58px;border-radius:50%;background:#3E8062;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .uhero .av img{width:30px;height:30px;}
+  .uhero .m{margin-left:12px;}.uhero .nk{font-size:17px;font-weight:700;color:#fff;}.uhero .us{font-size:11px;color:#B7D0BD;margin-top:5px;}
+  .uhero .badge{margin-left:auto;font-size:10px;color:#fff;background:var(--orange);padding:4px 9px;border-radius:20px;}
+  .stats{display:flex;background:#fff;border-radius:12px;margin:-30px 14px 0;position:relative;z-index:2;padding:18px 0;box-shadow:var(--shadow);}
+  .stats .s{flex:1;text-align:center;}.stats .n{font-size:23px;font-weight:800;}.stats .l{font-size:10px;color:var(--ink3);margin-top:4px;}
+  .stats .vl{width:1px;height:34px;background:var(--line);}
+  .menu{background:#fff;border-radius:12px;margin:14px 14px 0;padding:4px 14px;box-shadow:var(--shadow);}
+  .mi-row{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);}
+  .mi-row:last-child{border-bottom:none;}
+  .mi-ic{width:31px;height:31px;border-radius:9px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;}
+  .mi-ic img{width:18px;height:18px;}
+  .mi-lb{flex:1;font-size:13px;margin-left:11px;}
+  .mi-sub{font-size:9px;color:var(--ink3);margin-top:2px;}
+  .mi-tag{font-size:9px;color:var(--orange);background:#FBEFD9;padding:3px 8px;border-radius:20px;margin-right:8px;}
+  .mi-row .arrow{width:14px;height:14px;}
+  .logout{background:#fff;border-radius:12px;margin:14px 14px 0;padding:14px;text-align:center;font-size:13px;color:#C05B4B;box-shadow:var(--shadow);}
+  .ver{text-align:center;font-size:10px;color:#B0B0B0;margin-top:20px;}
+
+  /* ===== 管理页 ===== */
+  .ov{background:linear-gradient(135deg,#2F6B4F,#24523C);padding:22px 20px 40px;}
+  .ov .eye{font-size:9px;letter-spacing:2px;color:#B7D0BD;}.ov .t{font-size:21px;font-weight:800;color:#fff;margin-top:6px;}
+  .ov-stats{display:flex;margin-top:18px;}.ov-stats .s{flex:1;text-align:center;}.ov-stats .n{font-size:22px;font-weight:800;color:#fff;}.ov-stats .l{font-size:10px;color:#B7D0BD;margin-top:4px;}
+  .aseg{display:flex;background:#fff;margin:-22px 12px 0;border-radius:11px;padding:4px;position:relative;z-index:2;box-shadow:var(--shadow);}
+  .aseg .sg{flex:1;text-align:center;padding:9px 2px;font-size:10px;color:var(--ink2);border-radius:8px;}
+  .aseg .sg.on{background:var(--green-pale);color:var(--green);font-weight:700;}
+  .filters{display:flex;padding:16px 14px 10px;gap:8px;}
+  .chip{font-size:10px;color:var(--ink2);background:#fff;padding:6px 12px;border-radius:20px;box-shadow:var(--shadow);}.chip.on{background:var(--green);color:#fff;}
+  .alist{padding:0 14px;}
+  .acard{background:#fff;border-radius:12px;padding:13px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .acard .h{display:flex;align-items:center;justify-content:space-between;}
+  .acard .user{display:flex;align-items:center;}
+  .acard .av{width:34px;height:34px;border-radius:50%;background:#F0F4F0;margin-right:9px;}
+  .acard .nm{font-size:13px;font-weight:700;}.acard .sv{font-size:10px;color:var(--ink3);margin-top:3px;}
+  .acard .d{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:11px;}.acard .tm{font-size:9px;color:var(--ink3);}
+  .acard .acts{display:flex;gap:8px;margin-top:11px;}
+  .acard .act{font-size:11px;padding:6px 12px;border-radius:20px;}.act-conf{background:var(--green);color:#fff;}.act-done{background:var(--green-pale);color:var(--green);}.act-can{background:#F5F5F5;color:var(--ink3);}
+  .s-list{display:flex;flex-direction:column;padding:0 14px;}
+  .s-card{display:flex;align-items:center;background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .s-card img{width:70px;height:60px;border-radius:8px;flex-shrink:0;}
+  .s-info{flex:1;min-width:0;padding-left:12px;}
+  .s-info .nm{font-size:13px;font-weight:700;}
+  .s-info .mt{font-size:10px;color:var(--ink3);margin-top:4px;}
+  .s-ops{display:flex;gap:14px;}
+  .s-ops img{width:16px;height:16px;}
+  .addbtn{margin:0 14px 12px;height:38px;background:var(--green);color:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;}
+
+  /* ===== 点餐 ===== */
+  .shophead{background:var(--green);color:#fff;padding:14px 18px;}
+  .shophead .nm{font-size:16px;font-weight:800;}
+  .shophead .sl{font-size:10px;color:#E8F0E9;margin-top:3px;letter-spacing:1px;}
+  .menu-body{display:flex;flex:1;min-height:0;}
+  .cats{width:82px;background:#EFEDE6;flex-shrink:0;overflow:hidden;}
+  .cat{padding:14px 6px;font-size:12px;color:var(--ink2);text-align:center;position:relative;}
+  .cat.on{background:var(--cream);color:var(--green);font-weight:700;}
+  .cat.on::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:20px;background:var(--green);border-radius:0 3px 3px 0;}
+  .dishes{flex:1;padding:12px;overflow:hidden;}
+  .dish{display:flex;background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .dish-img{width:78px;height:78px;border-radius:8px;flex-shrink:0;}
+  .dish-info{flex:1;min-width:0;padding:2px 0 2px 10px;display:flex;flex-direction:column;}
+  .dish-name{font-size:13px;font-weight:700;}
+  .dish-desc{font-size:9px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dish-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+  .dish-price{font-size:16px;font-weight:700;color:var(--orange);}
+  .dish-price .yuan{font-size:10px;}.dish-price .unit{font-size:9px;color:var(--ink3);font-weight:400;}
+  .stepper{display:flex;align-items:center;}
+  .step-btn{width:22px;height:22px;border-radius:50%;background:var(--green-pale);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;}
+  .step-num{min-width:24px;text-align:center;font-size:13px;font-weight:700;}
+  .addbtn-s{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;}
+  .list-end{text-align:center;font-size:9px;color:var(--ink3);padding:8px 0 12px;}
+  .cart-bar{position:absolute;left:12px;right:12px;bottom:10px;background:#2B2B2B;color:#fff;border-radius:26px;display:flex;align-items:center;justify-content:space-between;padding:9px 10px 9px 12px;}
+  .cart-left{display:flex;align-items:center;}
+  .cart-icon{width:40px;height:40px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin-right:10px;position:relative;}
+  .cart-icon img{width:20px;height:20px;}
+  .cart-badge{position:absolute;top:-3px;right:-3px;background:var(--orange);color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+  .cart-total{font-size:16px;font-weight:800;}.cart-tip{font-size:9px;color:#B0B0B0;}
+  .cart-go{background:var(--orange);color:#fff;font-size:13px;font-weight:700;padding:11px 22px;border-radius:20px;}
+
+  /* ===== 团购 ===== */
+  .g-list{padding:0 14px;}
+  .g-card{background:#fff;border-radius:13px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);}
+  .g-img{width:100%;height:118px;display:block;}
+  .g-body{padding:13px;}
+  .g-title{font-size:15px;font-weight:700;}
+  .g-desc{font-size:10px;color:var(--ink3);margin-top:5px;}
+  .g-price-row{display:flex;align-items:baseline;margin-top:10px;}
+  .g-price{font-size:22px;font-weight:800;color:var(--orange);}.g-price .yuan{font-size:12px;}.g-price .unit{font-size:10px;color:var(--ink3);font-weight:400;}
+  .g-origin{font-size:10px;color:var(--ink3);text-decoration:line-through;margin-left:8px;}
+  .g-progress{margin-top:10px;}
+  .g-bar{height:6px;background:#F0F0F0;border-radius:3px;overflow:hidden;}
+  .g-fill{height:100%;background:linear-gradient(90deg,#D9A05B,#C88A3F);border-radius:3px;}
+  .g-meta{display:flex;justify-content:space-between;font-size:9px;color:var(--ink2);margin-top:6px;}
+  .g-left{color:var(--orange);}
+  .g-actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px;}
+  .g-delivery{display:flex;align-items:center;font-size:10px;color:var(--ink2);}
+  .g-delivery img{width:13px;height:13px;margin-right:3px;}
+  .g-join{background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:8px 18px;border-radius:20px;}
+
+  /* ===== 订单中心 ===== */
+  .type-tabs{display:flex;background:#fff;padding:6px;margin:12px 14px 12px;border-radius:10px;box-shadow:var(--shadow);}
+  .type-tab{flex:1;text-align:center;font-size:12px;color:var(--ink2);padding:9px 0;border-radius:8px;}
+  .type-tab.on{background:var(--green-pale);color:var(--green);font-weight:700;}
+  .orders-list{padding:0 14px;}
+  .ocard{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .ocard .h{display:flex;align-items:center;justify-content:space-between;}
+  .ocard .t{display:flex;align-items:center;font-size:13px;font-weight:700;}
+  .ocard .t img{width:16px;height:16px;margin-right:6px;}
+  .ocard .m{display:flex;align-items:center;font-size:11px;color:var(--ink2);margin-top:8px;}
+  .ocard .m img{width:13px;height:13px;margin-right:6px;}
+  .ocard .items{font-size:11px;color:var(--ink2);margin-top:8px;line-height:1.5;}
+  .ocard .f{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:10px;color:var(--ink3);}
+  .ocard .total{font-size:15px;font-weight:700;color:var(--ink);}
+
+  @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:680px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>山里三鲜 · 门店小程序</h1>
+    <div class="sub">原生态珍稀山里食材 · 预约 · 点餐 · 社区团购</div>
+    <div class="note">以下为各页面静态还原效果（使用项目内真实图标与示例图）。<br/>真实交互、授权登录与云端数据存储需在微信开发者工具中运行。</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 首页 -->
+    <div class="cell">
+      <div class="label">门店首页 <span>index</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav">山里三鲜</div>
+        <div class="screen">
+          <div class="hero">
+            <div class="d1"></div><div class="d2"></div>
+            <div class="eye">SHAN LI SAN XIAN</div>
+            <div class="title">山里三鲜</div>
+            <div class="slogan">原生态珍稀山里食材</div>
+            <div class="tags"><div class="tag">产地直采</div><div class="tag">时令鲜活</div><div class="tag">品质甄选</div></div>
+            <img class="leaf" src="images/services/leaf.png" />
+          </div>
+          <div class="home-body">
+            <div class="cta">
+              <div><div class="t1">预约山珍体验</div><div class="t2">选择心仪服务，锁定你的到店时段</div></div>
+              <div class="btn">立即预约 <img src="images/icons/arrow-right-white.svg" /></div>
+            </div>
+            <div class="feat">
+              <div class="f"><div class="fi"><img src="images/icons/leaf-green.svg" /></div><div class="ft">山野直采</div><div class="fd">深入山林，源头甄选</div></div>
+              <div class="f"><div class="fi"><img src="images/icons/clock-green.svg" /></div><div class="ft">应季而食</div><div class="fd">不时不食，鲜在当季</div></div>
+              <div class="f"><div class="fi"><img src="images/icons/shield-green.svg" /></div><div class="ft">品质保障</div><div class="fd">层层把关，安心之选</div></div>
+            </div>
+            <div class="sec-head"><div><div class="st">招牌服务</div><div class="ss">来自山里的珍贵馈赠</div></div><div class="more">全部 <img src="images/icons/arrow-right-muted.svg" /></div></div>
+            <div class="svc">
+              <img src="images/services/mushroom.png" />
+              <div class="info"><div class="nm">山野菌菇品鉴</div><div class="ds">当季野生菌菇，山间现采，原味慢炖，一口尝尽山林鲜。</div><div class="pr"><i>¥</i>168 <span class="tiny">· 90分钟</span></div></div>
+            </div>
+            <div class="svc">
+              <img src="images/services/basket.png" />
+              <div class="info"><div class="nm">珍稀山珍礼盒</div><div class="ds">甄选山里珍稀食材，精心配搭，馈赠亲友的山野厚礼。</div><div class="pr"><i>¥</i>298 <span class="tiny">· 30分钟</span></div></div>
+            </div>
+            <div class="shop">
+              <div class="sh"><img src="images/icons/location-green.svg" /><text>到店信息</text></div>
+              <div class="sr"><img src="images/icons/location-muted.svg" /><span>（请在配置中补充门店地址）</span></div>
+              <div class="sr"><img src="images/icons/clock-muted.svg" /><span>09:00 - 12:00, 14:00 - 17:00</span></div>
+              <div class="sr"><img src="images/icons/phone-muted.svg" /><span>请在配置中补充联系电话</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab on"><img src="images/tabbar/home-active.png" />首页</div>
+          <div class="tab"><img src="images/tabbar/menu.png" />点餐</div>
+          <div class="tab"><img src="images/tabbar/booking.png" />预约</div>
+          <div class="tab"><img src="images/tabbar/group.png" />团购</div>
+          <div class="tab"><img src="images/tabbar/profile.png" />我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 点餐 -->
+    <div class="cell">
+      <div class="label">点餐 <span>menu</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav">点餐</div>
+        <div class="screen" style="display:flex;flex-direction:column;">
+          <div class="shophead"><div class="nm">山里三鲜</div><div class="sl">原生态珍稀山里食材 · 现点现做</div></div>
+          <div class="menu-body">
+            <div class="cats">
+              <div class="cat on">招牌</div>
+              <div class="cat">菌菇类</div>
+              <div class="cat">时令山菜</div>
+              <div class="cat">山珍礼盒</div>
+              <div class="cat">汤羹</div>
+            </div>
+            <div class="dishes">
+              <div class="dish">
+                <img class="dish-img" src="images/services/mushroom.png" />
+                <div class="dish-info">
+                  <div class="dish-name">松茸炖土鸡</div>
+                  <div class="dish-desc">林间松茸配散养土鸡，慢火炖足两小时</div>
+                  <div class="dish-bottom">
+                    <div class="dish-price"><span class="yuan">¥</span>128<span class="unit">/份</span></div>
+                    <div class="stepper"><div class="step-btn">−</div><div class="step-num">1</div><div class="step-btn">+</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="dish">
+                <img class="dish-img" src="images/services/basket.png" />
+                <div class="dish-info">
+                  <div class="dish-name">山珍菌菇拼盘</div>
+                  <div class="dish-desc">多款当季珍稀菌菇荟萃一碟</div>
+                  <div class="dish-bottom">
+                    <div class="dish-price"><span class="yuan">¥</span>88<span class="unit">/份</span></div>
+                    <div class="addbtn-s">+</div>
+                  </div>
+                </div>
+              </div>
+              <div class="dish">
+                <img class="dish-img" src="images/services/mushroom.png" />
+                <div class="dish-info">
+                  <div class="dish-name">香煎鸡枞菌</div>
+                  <div class="dish-desc">油香逼出鸡枞菌的鲜甜本味</div>
+                  <div class="dish-bottom">
+                    <div class="dish-price"><span class="yuan">¥</span>68<span class="unit">/份</span></div>
+                    <div class="addbtn-s">+</div>
+                  </div>
+                </div>
+              </div>
+              <div class="list-end">— 已经到底啦 —</div>
+            </div>
+          </div>
+          <div class="cart-bar">
+            <div class="cart-left">
+              <div class="cart-icon"><img src="images/icons/basket-white.svg" /><div class="cart-badge">1</div></div>
+              <div><div class="cart-total">¥128</div><div class="cart-tip">已选 1 件</div></div>
+            </div>
+            <div class="cart-go">去下单</div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><img src="images/tabbar/home.png" />首页</div>
+          <div class="tab on"><img src="images/tabbar/menu-active.png" />点餐</div>
+          <div class="tab"><img src="images/tabbar/booking.png" />预约</div>
+          <div class="tab"><img src="images/tabbar/group.png" />团购</div>
+          <div class="tab"><img src="images/tabbar/profile.png" />我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 预约页 -->
+    <div class="cell">
+      <div class="label">预约时间选择 <span>booking</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav">预约时间</div>
+        <div class="screen">
+          <div class="steps">
+            <div class="step on2"><div class="d">1</div>选服务</div><div class="step-line"></div>
+            <div class="step on2"><div class="d">2</div>选日期</div><div class="step-line"></div>
+            <div class="step on2"><div class="d">3</div>选时段</div>
+          </div>
+          <div class="sec">
+            <div class="sum">
+              <div class="r"><span class="lbl">服务项目</span><span class="val">山野菌菇品鉴</span></div>
+              <div class="r"><span class="lbl">到店日期</span><span class="val">12-18 周五</span></div>
+              <div class="divider"></div>
+              <div class="st">选择时段</div>
+              <div class="slots">
+                <div class="slot"><div class="tm">09:00</div><div class="rs">余6位</div></div>
+                <div class="slot sel"><div class="tm">10:00</div><div class="rs">余3位</div></div>
+                <div class="slot full"><div class="tm">11:00</div><div class="rs">已满</div></div>
+                <div class="slot"><div class="tm">14:00</div><div class="rs">余5位</div></div>
+                <div class="slot"><div class="tm">15:00</div><div class="rs">余6位</div></div>
+                <div class="slot"><div class="tm">16:00</div><div class="rs">余2位</div></div>
+              </div>
+            </div>
+            <div class="notice"><img src="images/icons/info-muted.svg" /><span>提交后预约状态为“待确认”，商家确认后生效。你可在订单中心查看或取消。</span></div>
+            <div class="btnrow"><div class="b prev">上一步</div><div class="b next">确认预约</div></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><img src="images/tabbar/home.png" />首页</div>
+          <div class="tab"><img src="images/tabbar/menu.png" />点餐</div>
+          <div class="tab on"><img src="images/tabbar/booking-active.png" />预约</div>
+          <div class="tab"><img src="images/tabbar/group.png" />团购</div>
+          <div class="tab"><img src="images/tabbar/profile.png" />我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 团购 -->
+    <div class="cell">
+      <div class="label">社区团购 <span>groupbuy</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav">团购</div>
+        <div class="screen">
+          <div class="intro"><div class="eye">COMMUNITY GROUP BUY</div><div class="t">山里好物 · 拼团更划算</div><div class="s">满 5 件成团，成团后送货上门 · 货到付款</div></div>
+          <div class="g-list">
+            <div class="g-card">
+              <img class="g-img" src="images/services/mushroom.png" />
+              <div class="g-body">
+                <div class="g-title">散养土鸡 3斤装</div>
+                <div class="g-desc">林间散养走地鸡，肉质紧实，煲汤炖煮皆宜</div>
+                <div class="g-price-row"><div class="g-price"><span class="yuan">¥</span>168<span class="unit">/只</span></div><div class="g-origin">原价 ¥228</div></div>
+                <div class="g-progress"><div class="g-bar"><div class="g-fill" style="width:100%"></div></div><div class="g-meta"><span>已团 36 件 / 满 5 件</span><span class="g-left">已成团</span></div></div>
+                <div class="g-actions"><div class="g-delivery"><img src="images/icons/location-muted.svg" />配送费 ¥5</div><div class="g-join">立即参团</div></div>
+              </div>
+            </div>
+            <div class="g-card">
+              <img class="g-img" src="images/services/basket.png" />
+              <div class="g-body">
+                <div class="g-title">山珍菌菇礼盒团</div>
+                <div class="g-desc">多款珍稀菌菇组合，家庭滋补首选</div>
+                <div class="g-price-row"><div class="g-price"><span class="yuan">¥</span>268<span class="unit">/盒</span></div><div class="g-origin">原价 ¥398</div></div>
+                <div class="g-progress"><div class="g-bar"><div class="g-fill" style="width:60%"></div></div><div class="g-meta"><span>已团 3 件 / 满 5 件</span><span class="g-left">还差 2 件</span></div></div>
+                <div class="g-actions"><div class="g-delivery"><img src="images/icons/location-muted.svg" />配送费 ¥5</div><div class="g-join">立即参团</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><img src="images/tabbar/home.png" />首页</div>
+          <div class="tab"><img src="images/tabbar/menu.png" />点餐</div>
+          <div class="tab"><img src="images/tabbar/booking.png" />预约</div>
+          <div class="tab on"><img src="images/tabbar/group-active.png" />团购</div>
+          <div class="tab"><img src="images/tabbar/profile.png" />我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 订单中心 -->
+    <div class="cell">
+      <div class="label">订单中心 <span>orders</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav"><div class="back"><img src="images/icons/arrow-left-white.svg" /></div>订单中心</div>
+        <div class="screen">
+          <div class="type-tabs"><div class="type-tab">预约</div><div class="type-tab on">点餐</div><div class="type-tab">团购</div></div>
+          <div class="orders-list">
+            <div class="ocard">
+              <div class="h"><div class="t"><img src="images/icons/basket-green.svg" />SN1734345600000</div><div class="status st-confirmed">备餐中</div></div>
+              <div class="items">松茸炖土鸡×1、香煎鸡枞菌×2</div>
+              <div class="f"><span>到店堂食 · 12-16 19:20</span><span class="total">¥264</span></div>
+            </div>
+            <div class="ocard">
+              <div class="h"><div class="t"><img src="images/icons/package-green.svg" />散养土鸡 3斤装</div><div class="status st-delivering">配送中</div></div>
+              <div class="m"><img src="images/icons/location-muted.svg" />深圳市 南山区 幸福小区3栋</div>
+              <div class="f"><span>×2 · 12-15 10:02</span><span class="total">¥341（含运费¥5）</span></div>
+            </div>
+            <div class="ocard">
+              <div class="h"><div class="t"><img src="images/icons/calendar-green.svg" />山野菌菇品鉴</div><div class="status st-pending">待确认</div></div>
+              <div class="m"><img src="images/icons/clock-muted.svg" />2026-12-18 10:00</div>
+              <div class="f"><span>12-16 14:20</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 我的 -->
+    <div class="cell">
+      <div class="label">我的 / 授权登录 <span>profile</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav">我的</div>
+        <div class="screen">
+          <div class="uhero"><div class="d"></div>
+            <div class="av"><img src="images/icons/user-white.svg" /></div>
+            <div class="m"><div class="nk">张山客</div><div class="us">山里三鲜 · 尊享会员</div></div>
+            <div class="badge">管理员</div>
+          </div>
+          <div class="stats">
+            <div class="s"><div class="n">6</div><div class="l">全部订单</div></div><div class="vl"></div>
+            <div class="s"><div class="n green">3</div><div class="l">进行中</div></div><div class="vl"></div>
+            <div class="s"><div class="n orange">2</div><div class="l">已完成</div></div>
+          </div>
+          <div class="menu">
+            <div class="mi-row"><div class="mi-ic"><img src="images/icons/list-green.svg" /></div><div class="mi-lb">我的订单<div class="mi-sub">预约 · 点餐 · 团购</div></div><img class="arrow" src="images/icons/arrow-right-muted.svg" /></div>
+            <div class="mi-row"><div class="mi-ic"><img src="images/icons/location-green.svg" /></div><div class="mi-lb">收货地址</div><img class="arrow" src="images/icons/arrow-right-muted.svg" /></div>
+            <div class="mi-row"><div class="mi-ic"><img src="images/icons/basket-green.svg" /></div><div class="mi-lb">服务项目</div><img class="arrow" src="images/icons/arrow-right-muted.svg" /></div>
+            <div class="mi-row"><div class="mi-ic"><img src="images/icons/shield-green.svg" /></div><div class="mi-lb">管理后台</div><div class="mi-tag">管理员</div><img class="arrow" src="images/icons/arrow-right-muted.svg" /></div>
+          </div>
+          <div class="logout">退出登录</div>
+          <div class="ver">山里三鲜 · 原生态珍稀山里食材</div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><img src="images/tabbar/home.png" />首页</div>
+          <div class="tab"><img src="images/tabbar/menu.png" />点餐</div>
+          <div class="tab"><img src="images/tabbar/booking.png" />预约</div>
+          <div class="tab"><img src="images/tabbar/group.png" />团购</div>
+          <div class="tab on"><img src="images/tabbar/profile-active.png" />我的</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 服务项目 -->
+    <div class="cell">
+      <div class="label">服务项目 <span>services</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav"><div class="back"><img src="images/icons/arrow-left-white.svg" /></div>服务项目</div>
+        <div class="screen">
+          <div class="intro"><div class="eye">OUR SERVICES</div><div class="t">山野之间的珍贵滋味</div><div class="s">每一项服务，都是对自然的敬意</div></div>
+          <div class="svc-list">
+            <div class="scard">
+              <div class="imgw"><img src="images/services/mushroom.png" /><div class="badge">招牌</div></div>
+              <div class="body">
+                <div class="between"><div class="nm">山野菌菇品鉴</div><div class="pr"><i>¥</i>168</div></div>
+                <div class="ds">当季野生菌菇，山间现采，原味慢炖，一口尝尽山林鲜。</div>
+                <div class="meta"><div class="mi"><img src="images/icons/clock-muted.svg" /><span>90分钟</span></div><div class="mi"><img src="images/icons/user-muted.svg" /><span>每场限6人</span></div></div>
+                <div class="book">预约此项目</div>
+              </div>
+            </div>
+            <div class="scard">
+              <div class="imgw"><img src="images/services/basket.png" /></div>
+              <div class="body">
+                <div class="between"><div class="nm">珍稀山珍礼盒</div><div class="pr"><i>¥</i>298</div></div>
+                <div class="ds">甄选山里珍稀食材，精心配搭，馈赠亲友的山野厚礼。</div>
+                <div class="meta"><div class="mi"><img src="images/icons/clock-muted.svg" /><span>30分钟</span></div><div class="mi"><img src="images/icons/user-muted.svg" /><span>每场限12人</span></div></div>
+                <div class="book">预约此项目</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 预约记录 -->
+    <div class="cell">
+      <div class="label">预约记录 <span>records</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav"><div class="back"><img src="images/icons/arrow-left-white.svg" /></div>预约记录</div>
+        <div class="screen">
+          <div class="tabs">
+            <div class="tb on">全部</div><div class="tb">待确认</div><div class="tb">已确认</div><div class="tb">已完成</div><div class="tb">已取消</div>
+          </div>
+          <div class="rec-list">
+            <div class="rec">
+              <div class="h"><div class="nm"><div class="mk"><img src="images/icons/basket-green.svg" /></div>山野菌菇品鉴</div><div class="status st-pending">待确认</div></div>
+              <div class="info"><div class="ir"><img src="images/icons/calendar-muted.svg" /><span>2026-12-18</span></div><div class="ir"><img src="images/icons/clock-muted.svg" /><span>10:00</span></div></div>
+              <div class="foot"><span class="tiny">提交于 12-16 14:20</span><div class="cancel">取消预约</div></div>
+            </div>
+            <div class="rec">
+              <div class="h"><div class="nm"><div class="mk"><img src="images/icons/basket-green.svg" /></div>珍稀山珍礼盒</div><div class="status st-confirmed">已确认</div></div>
+              <div class="info"><div class="ir"><img src="images/icons/calendar-muted.svg" /><span>2026-12-20</span></div><div class="ir"><img src="images/icons/clock-muted.svg" /><span>14:00</span></div></div>
+              <div class="foot"><span class="tiny">提交于 12-15 09:12</span><div class="cancel">取消预约</div></div>
+            </div>
+            <div class="rec">
+              <div class="h"><div class="nm"><div class="mk"><img src="images/icons/basket-green.svg" /></div>原生态山野菜宴</div><div class="status st-completed">已完成</div></div>
+              <div class="info"><div class="ir"><img src="images/icons/calendar-muted.svg" /><span>2026-12-08</span></div><div class="ir"><img src="images/icons/clock-muted.svg" /><span>11:00</span></div></div>
+              <div class="foot"><span class="tiny">提交于 12-05 16:40</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 管理后台 -->
+    <div class="cell">
+      <div class="label">管理后台 <span>admin</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><div class="icons"><div class="bar"></div><div class="wifi"></div><div class="dot"></div></div></div>
+        <div class="nav"><div class="back"><img src="images/icons/arrow-left-white.svg" /></div>管理后台</div>
+        <div class="screen">
+          <div class="ov"><div class="eye">ADMIN CONSOLE</div><div class="t">管理概览</div>
+            <div class="ov-stats">
+              <div class="s"><div class="n">3</div><div class="l">待处理</div></div>
+              <div class="s"><div class="n">6</div><div class="l">进行中</div></div>
+              <div class="s"><div class="n">9</div><div class="l">已完成</div></div>
+              <div class="s"><div class="n">18</div><div class="l">总订单</div></div>
+            </div>
+          </div>
+          <div class="aseg">
+            <div class="sg">预约</div><div class="sg">点餐</div><div class="sg">团购</div><div class="sg on">菜品</div><div class="sg">团购</div><div class="sg">服务</div>
+          </div>
+          <div class="addbtn">+ 新增菜品</div>
+          <div class="s-list">
+            <div class="s-card">
+              <img src="images/services/mushroom.png" />
+              <div class="s-info"><div class="nm">松茸炖土鸡</div><div class="mt">¥128/份 · 招牌</div></div>
+              <div class="s-ops"><img src="images/icons/edit-green.svg" /><img src="images/icons/trash-muted.svg" /></div>
+            </div>
+            <div class="s-card">
+              <img src="images/services/basket.png" />
+              <div class="s-info"><div class="nm">山珍菌菇拼盘</div><div class="mt">¥88/份 · 招牌</div></div>
+              <div class="s-ops"><img src="images/icons/edit-green.svg" /><img src="images/icons/trash-muted.svg" /></div>
+            </div>
+            <div class="s-card">
+              <img src="images/services/mushroom.png" />
+              <div class="s-info"><div class="nm">香煎鸡枞菌</div><div class="mt">¥68/份 · 菌菇类</div></div>
+              <div class="s-ops"><img src="images/icons/edit-green.svg" /><img src="images/icons/trash-muted.svg" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

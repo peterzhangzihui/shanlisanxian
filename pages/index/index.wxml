@@ -1,0 +1,91 @@
+<view class="page index-page">
+  <!-- 品牌 Banner -->
+  <view class="hero">
+    <view class="hero-deco deco-1"></view>
+    <view class="hero-deco deco-2"></view>
+    <view class="hero-inner">
+      <view class="hero-eyebrow">SHAN LI SAN XIAN</view>
+      <view class="hero-title">山里三鲜</view>
+      <view class="hero-slogan">原生态珍稀山里食材</view>
+      <view class="hero-tags">
+        <view class="hero-tag">产地直采</view>
+        <view class="hero-tag">时令鲜活</view>
+        <view class="hero-tag">品质甄选</view>
+      </view>
+    </view>
+    <image class="hero-leaf" src="/images/services/leaf.png" mode="aspectFit" />
+  </view>
+
+  <!-- 核心预约入口 -->
+  <view class="container">
+    <view class="book-cta" bindtap="goBooking">
+      <view class="cta-left">
+        <view class="cta-title">预约山珍体验</view>
+        <view class="cta-sub">选择心仪服务，锁定你的到店时段</view>
+      </view>
+      <view class="cta-btn">
+        <text>立即预约</text>
+        <i-icon name="arrow-right" color="white" size="30" />
+      </view>
+    </view>
+
+    <!-- 卖点三宫格 -->
+    <view class="features">
+      <view class="feature">
+        <view class="feature-icon"><i-icon name="leaf" color="green" size="48" /></view>
+        <view class="feature-title">山野直采</view>
+        <view class="feature-desc">深入山林，源头甄选</view>
+      </view>
+      <view class="feature">
+        <view class="feature-icon"><i-icon name="clock" color="green" size="48" /></view>
+        <view class="feature-title">应季而食</view>
+        <view class="feature-desc">不时不食，鲜在当季</view>
+      </view>
+      <view class="feature">
+        <view class="feature-icon"><i-icon name="shield" color="green" size="48" /></view>
+        <view class="feature-title">品质保障</view>
+        <view class="feature-desc">层层把关，安心之选</view>
+      </view>
+    </view>
+
+    <!-- 推荐服务 -->
+    <view class="section-head">
+      <view>
+        <view class="section-title">招牌服务</view>
+        <view class="section-sub">来自山里的珍贵馈赠</view>
+      </view>
+      <view class="more" bindtap="goServices">
+        <text>全部</text>
+        <i-icon name="arrow-right" color="muted" size="26" />
+      </view>
+    </view>
+
+    <view class="service-list">
+      <view class="service-card" wx:for="{{services}}" wx:key="_id" bindtap="goService" data-id="{{item._id}}">
+        <image class="service-img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+        <view class="service-info">
+          <view class="service-name">{{item.name}}</view>
+          <view class="service-desc">{{item.desc}}</view>
+          <view class="service-meta">
+            <text class="price"><text class="yuan">¥</text>{{item.price}}</text>
+            <text class="dot">·</text>
+            <text class="tiny">{{item.duration}}分钟</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 门店信息 -->
+    <view class="shop-card">
+      <view class="shop-head">
+        <i-icon name="location" color="green" size="36" />
+        <text class="shop-name">到店信息</text>
+      </view>
+      <view class="shop-row"><i-icon name="location" color="muted" size="30" /><text>{{config.address}}</text></view>
+      <view class="shop-row"><i-icon name="clock" color="muted" size="30" /><text>{{config.businessHours}}</text></view>
+      <view class="shop-row"><i-icon name="phone" color="muted" size="30" /><text>{{config.phone}}</text></view>
+    </view>
+  </view>
+
+  <auth-modal show="{{showAuth}}" bind:close="closeAuth" bind:success="onLoginSuccess" />
+</view>

@@ -1,0 +1,248 @@
+<view class="page admin-page" wx:if="{{authorized}}">
+  <!-- 概览 -->
+  <view class="overview">
+    <view class="ov-head">
+      <view class="eyebrow" style="color:#B7D0BD">ADMIN CONSOLE</view>
+      <view class="ov-title">管理概览</view>
+    </view>
+    <view class="ov-stats">
+      <view class="ov-stat"><view class="ov-num">{{stats.pending}}</view><view class="ov-label">待处理</view></view>
+      <view class="ov-stat"><view class="ov-num">{{stats.confirmed}}</view><view class="ov-label">进行中</view></view>
+      <view class="ov-stat"><view class="ov-num">{{stats.completed}}</view><view class="ov-label">已完成</view></view>
+      <view class="ov-stat"><view class="ov-num">{{stats.total}}</view><view class="ov-label">总订单</view></view>
+    </view>
+  </view>
+
+  <!-- 分区切换（可横向滚动） -->
+  <scroll-view class="seg-scroll" scroll-x>
+    <view class="seg">
+      <view class="seg-item {{tab === 'appointments' ? 'active' : ''}}" bindtap="switchTab" data-tab="appointments">预约</view>
+      <view class="seg-item {{tab === 'orders' ? 'active' : ''}}" bindtap="switchTab" data-tab="orders">点餐订单</view>
+      <view class="seg-item {{tab === 'grouporders' ? 'active' : ''}}" bindtap="switchTab" data-tab="grouporders">团购订单</view>
+      <view class="seg-item {{tab === 'dishes' ? 'active' : ''}}" bindtap="switchTab" data-tab="dishes">菜品</view>
+      <view class="seg-item {{tab === 'groupons' ? 'active' : ''}}" bindtap="switchTab" data-tab="groupons">团购</view>
+      <view class="seg-item {{tab === 'services' ? 'active' : ''}}" bindtap="switchTab" data-tab="services">服务</view>
+    </view>
+  </scroll-view>
+
+  <view class="container">
+    <!-- 预约管理 -->
+    <block wx:if="{{tab === 'appointments'}}">
+      <view class="filter-row">
+        <view class="filter-chip {{aFilter === 'all' ? 'active' : ''}}" bindtap="setAFilter" data-k="all">全部</view>
+        <view class="filter-chip {{aFilter === 'pending' ? 'active' : ''}}" bindtap="setAFilter" data-k="pending">待确认</view>
+        <view class="filter-chip {{aFilter === 'confirmed' ? 'active' : ''}}" bindtap="setAFilter" data-k="confirmed">已确认</view>
+        <view class="filter-chip {{aFilter === 'completed' ? 'active' : ''}}" bindtap="setAFilter" data-k="completed">已完成</view>
+      </view>
+      <view class="a-list" wx:if="{{appointmentList.length > 0}}">
+        <view class="a-card" wx:for="{{appointmentList}}" wx:key="_id">
+          <view class="a-head">
+            <view class="a-user">
+              <view class="a-name">{{item.userInfo.nickName || '微信用户'}} · {{item.serviceName}}</view>
+              <view class="a-service">{{item.date}} {{item.timeSlot}}</view>
+            </view>
+            <view class="status status-{{item.status}}">{{statusText[item.status]}}</view>
+          </view>
+          <view class="a-actions" wx:if="{{item.status === 'pending' || item.status === 'confirmed'}}">
+            <view class="act act-confirm" wx:if="{{item.status === 'pending'}}" bindtap="updateStatus" data-id="{{item._id}}" data-s="confirmed">确认</view>
+            <view class="act act-complete" bindtap="updateStatus" data-id="{{item._id}}" data-s="completed">完成</view>
+            <view class="act act-cancel" bindtap="updateStatus" data-id="{{item._id}}" data-s="cancelled">取消</view>
+          </view>
+        </view>
+      </view>
+      <empty wx:else title="暂无预约" />
+    </block>
+
+    <!-- 点餐订单 -->
+    <block wx:if="{{tab === 'orders'}}">
+      <view class="a-list" wx:if="{{orderList.length > 0}}">
+        <view class="a-card" wx:for="{{orderList}}" wx:key="_id">
+          <view class="a-head">
+            <view class="a-user">
+              <view class="a-name">{{item.orderNo}}</view>
+              <view class="a-service">{{item.sourceText}} · {{item.itemsText}}</view>
+            </view>
+            <view class="status status-{{item.status}}">{{orderStatus[item.status]}}</view>
+          </view>
+          <view class="a-detail"><text>{{item.remark || '无备注'}}</text><text class="a-time">¥{{item.totalPrice}}</text></view>
+          <view class="a-actions" wx:if="{{item.status === 'pending' || item.status === 'confirmed'}}">
+            <view class="act act-confirm" wx:if="{{item.status === 'pending'}}" bindtap="updateOrderStatus" data-id="{{item._id}}" data-s="confirmed">接单</view>
+            <view class="act act-complete" bindtap="updateOrderStatus" data-id="{{item._id}}" data-s="completed">完成</view>
+            <view class="act act-cancel" bindtap="updateOrderStatus" data-id="{{item._id}}" data-s="cancelled">取消</view>
+          </view>
+        </view>
+      </view>
+      <empty wx:else title="暂无点餐订单" />
+    </block>
+
+    <!-- 团购订单 -->
+    <block wx:if="{{tab === 'grouporders'}}">
+      <view class="a-list" wx:if="{{groupOrderList.length > 0}}">
+        <view class="a-card" wx:for="{{groupOrderList}}" wx:key="_id">
+          <view class="a-head">
+            <view class="a-user">
+              <view class="a-name">{{item.receiverName}} · {{item.grouponTitle}} ×{{item.qty}}</view>
+              <view class="a-service">{{item.receiverAddress}}</view>
+            </view>
+            <view class="status status-{{item.status}}">{{groupStatus[item.status]}}</view>
+          </view>
+          <view class="a-detail"><text>{{item.receiverPhone}}</text><text class="a-time">¥{{item.amount}}</text></view>
+          <view class="a-actions" wx:if="{{item.status !== 'completed' && item.status !== 'cancelled'}}">
+            <view class="act act-confirm" wx:if="{{item.status === 'confirmed'}}" bindtap="updateGroupOrderStatus" data-id="{{item._id}}" data-s="delivering">开始配送</view>
+            <view class="act act-complete" bindtap="updateGroupOrderStatus" data-id="{{item._id}}" data-s="completed">完成</view>
+            <view class="act act-cancel" bindtap="updateGroupOrderStatus" data-id="{{item._id}}" data-s="cancelled">取消</view>
+          </view>
+        </view>
+      </view>
+      <empty wx:else title="暂无团购订单" />
+    </block>
+
+    <!-- 菜品管理 -->
+    <block wx:if="{{tab === 'dishes'}}">
+      <view class="btn btn-primary add-btn" bindtap="openDishAdd">+ 新增菜品</view>
+      <view class="s-list" wx:if="{{dishList.length > 0}}">
+        <view class="s-card" wx:for="{{dishList}}" wx:key="_id">
+          <image class="s-img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+          <view class="s-info">
+            <view class="s-name">{{item.name}}</view>
+            <view class="s-meta">¥{{item.price}}/{{item.unit}} · {{catName(item.categoryId)}}</view>
+          </view>
+          <view class="s-ops">
+            <view class="s-op" bindtap="editDish" data-id="{{item._id}}"><i-icon name="edit" color="green" size="32" /></view>
+            <view class="s-op" bindtap="deleteDish" data-id="{{item._id}}"><i-icon name="trash" color="muted" size="32" /></view>
+          </view>
+        </view>
+      </view>
+      <empty wx:else title="暂无菜品" />
+    </block>
+
+    <!-- 团购管理 -->
+    <block wx:if="{{tab === 'groupons'}}">
+      <view class="btn btn-primary add-btn" bindtap="openGrouponAdd">+ 发起团购</view>
+      <view class="s-list" wx:if="{{grouponList.length > 0}}">
+        <view class="s-card" wx:for="{{grouponList}}" wx:key="_id">
+          <image class="s-img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+          <view class="s-info">
+            <view class="s-name">{{item.title}}</view>
+            <view class="s-meta">¥{{item.groupPrice}}/{{item.unit}} · 已团{{item.currentCount}}/满{{item.minCount}}</view>
+          </view>
+          <view class="s-ops">
+            <view class="s-op" bindtap="editGroupon" data-id="{{item._id}}"><i-icon name="edit" color="green" size="32" /></view>
+            <view class="s-op" bindtap="deleteGroupon" data-id="{{item._id}}"><i-icon name="trash" color="muted" size="32" /></view>
+          </view>
+        </view>
+      </view>
+      <empty wx:else title="暂无团购" />
+    </block>
+
+    <!-- 服务管理 -->
+    <block wx:if="{{tab === 'services'}}">
+      <view class="btn btn-primary add-btn" bindtap="openAdd">+ 新增服务</view>
+      <view class="s-list" wx:if="{{serviceList.length > 0}}">
+        <view class="s-card" wx:for="{{serviceList}}" wx:key="_id">
+          <image class="s-img" src="{{item.imageFileID || item.image}}" mode="aspectFill" />
+          <view class="s-info">
+            <view class="s-name">{{item.name}}</view>
+            <view class="s-meta">¥{{item.price}} · {{item.duration}}分钟 · 限{{item.capacity}}人</view>
+          </view>
+          <view class="s-ops">
+            <view class="s-op" bindtap="editService" data-id="{{item._id}}"><i-icon name="edit" color="green" size="32" /></view>
+            <view class="s-op" bindtap="deleteService" data-id="{{item._id}}"><i-icon name="trash" color="muted" size="32" /></view>
+          </view>
+        </view>
+      </view>
+      <empty wx:else title="暂无服务" />
+    </block>
+  </view>
+
+  <!-- 服务编辑弹窗 -->
+  <view wx:if="{{showEditor}}" class="mask" bindtap="closeEditor">
+    <view class="editor" catchtap="noop">
+      <view class="ed-head">
+        <text>{{editingId ? '编辑服务' : '新增服务'}}</text>
+        <view class="ed-close" bindtap="closeEditor"><i-icon name="close" color="muted" size="30" /></view>
+      </view>
+      <view class="ed-body">
+        <view class="ed-upload" bindtap="chooseImage">
+          <image wx:if="{{form.image}}" class="ed-img" src="{{form.image}}" mode="aspectFill" />
+          <view wx:else class="ed-upload-photo"><i-icon name="camera" color="green" size="44" /><text>上传图片</text></view>
+        </view>
+        <view class="ed-field"><text class="ed-label">名称</text><input class="ed-input" placeholder="名称" value="{{form.name}}" bindinput="onField" data-k="name" /></view>
+        <view class="ed-field"><text class="ed-label">简介</text><input class="ed-input" placeholder="一句话介绍" value="{{form.desc}}" bindinput="onField" data-k="desc" /></view>
+        <view class="ed-field"><text class="ed-label">价格</text><input class="ed-input" type="number" placeholder="价格(元)" value="{{form.price}}" bindinput="onField" data-k="price" /></view>
+        <view class="ed-row">
+          <view class="ed-field half"><text class="ed-label">时长(分)</text><input class="ed-input" type="number" placeholder="90" value="{{form.duration}}" bindinput="onField" data-k="duration" /></view>
+          <view class="ed-field half"><text class="ed-label">名额</text><input class="ed-input" type="number" placeholder="6" value="{{form.capacity}}" bindinput="onField" data-k="capacity" /></view>
+        </view>
+        <view class="btn btn-primary ed-save" bindtap="saveService" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜品/团购编辑弹窗 -->
+  <view wx:if="{{showDishEditor}}" class="mask" bindtap="closeDishEditor">
+    <view class="editor" catchtap="noop">
+      <view class="ed-head">
+        <text>{{dishEditingId ? '编辑菜品' : '新增菜品'}}</text>
+        <view class="ed-close" bindtap="closeDishEditor"><i-icon name="close" color="muted" size="30" /></view>
+      </view>
+      <view class="ed-body">
+        <view class="ed-upload" bindtap="chooseDishImage">
+          <image wx:if="{{dishForm.image}}" class="ed-img" src="{{dishForm.image}}" mode="aspectFill" />
+          <view wx:else class="ed-upload-photo"><i-icon name="camera" color="green" size="44" /><text>上传菜品图</text></view>
+        </view>
+        <view class="ed-field"><text class="ed-label">名称</text><input class="ed-input" placeholder="菜品名" value="{{dishForm.name}}" bindinput="onDishField" data-k="name" /></view>
+        <view class="ed-field"><text class="ed-label">简介</text><input class="ed-input" placeholder="一句话介绍" value="{{dishForm.desc}}" bindinput="onDishField" data-k="desc" /></view>
+        <view class="ed-field"><text class="ed-label">分类</text>
+          <picker class="ed-picker" range="{{categoryNames}}" value="{{catIndex}}" bindchange="onPickCat">
+            <view class="picker-text">{{categoryNames[catIndex] || '请选择分类'}}</view>
+          </picker>
+        </view>
+        <view class="ed-row">
+          <view class="ed-field half"><text class="ed-label">价格</text><input class="ed-input" type="number" placeholder="价格" value="{{dishForm.price}}" bindinput="onDishField" data-k="price" /></view>
+          <view class="ed-field half"><text class="ed-label">单位</text><input class="ed-input" placeholder="份" value="{{dishForm.unit}}" bindinput="onDishField" data-k="unit" /></view>
+        </view>
+        <view class="btn btn-primary ed-save" bindtap="saveDish" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 团购编辑弹窗 -->
+  <view wx:if="{{showGrouponEditor}}" class="mask" bindtap="closeGrouponEditor">
+    <view class="editor" catchtap="noop">
+      <view class="ed-head">
+        <text>{{grouponEditingId ? '编辑团购' : '发起团购'}}</text>
+        <view class="ed-close" bindtap="closeGrouponEditor"><i-icon name="close" color="muted" size="30" /></view>
+      </view>
+      <view class="ed-body">
+        <view class="ed-upload" bindtap="chooseGrouponImage">
+          <image wx:if="{{grouponForm.image}}" class="ed-img" src="{{grouponForm.image}}" mode="aspectFill" />
+          <view wx:else class="ed-upload-photo"><i-icon name="camera" color="green" size="44" /><text>上传团购图</text></view>
+        </view>
+        <view class="ed-field"><text class="ed-label">标题</text><input class="ed-input" placeholder="团购标题" value="{{grouponForm.title}}" bindinput="onGrouponField" data-k="title" /></view>
+        <view class="ed-field"><text class="ed-label">简介</text><input class="ed-input" placeholder="一句话介绍" value="{{grouponForm.desc}}" bindinput="onGrouponField" data-k="desc" /></view>
+        <view class="ed-row">
+          <view class="ed-field half"><text class="ed-label">团购价</text><input class="ed-input" type="number" placeholder="团购价" value="{{grouponForm.groupPrice}}" bindinput="onGrouponField" data-k="groupPrice" /></view>
+          <view class="ed-field half"><text class="ed-label">原价</text><input class="ed-input" type="number" placeholder="原价" value="{{grouponForm.originalPrice}}" bindinput="onGrouponField" data-k="originalPrice" /></view>
+        </view>
+        <view class="ed-row">
+          <view class="ed-field half"><text class="ed-label">单位</text><input class="ed-input" placeholder="只/盒/份" value="{{grouponForm.unit}}" bindinput="onGrouponField" data-k="unit" /></view>
+          <view class="ed-field half"><text class="ed-label">起团件数</text><input class="ed-input" type="number" placeholder="5" value="{{grouponForm.minCount}}" bindinput="onGrouponField" data-k="minCount" /></view>
+        </view>
+        <view class="ed-field"><text class="ed-label">截止时间</text>
+          <picker mode="date" value="{{grouponForm.deadlineDate}}" bindchange="onPickDeadline">
+            <view class="picker-text">{{grouponForm.deadlineDate || '选择截止日期'}}</view>
+          </picker>
+        </view>
+        <view class="btn btn-primary ed-save" bindtap="saveGroupon" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 无权限 -->
+<view class="deny" wx:else>
+  <view class="deny-icon"><i-icon name="shield" color="muted" size="72" /></view>
+  <view class="deny-title">无访问权限</view>
+  <view class="deny-desc">仅管理员可进入，请联系门店配置管理员权限</view>
+</view>

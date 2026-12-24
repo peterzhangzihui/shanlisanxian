@@ -1,0 +1,35 @@
+<view wx:if="{{show}}" class="mask" bindtap="onClose">
+  <view class="sheet" catchtap="noop">
+    <view class="head">
+      <view class="brand">
+        <view class="brand-mark"><i-icon name="leaf" color="white" size="40" /></view>
+        <view>
+          <view class="brand-name">山里三鲜</view>
+          <view class="brand-slogan">原生态珍稀山里食材</view>
+        </view>
+      </view>
+      <view class="close" bindtap="onClose"><i-icon name="close" color="muted" size="32" /></view>
+    </view>
+
+    <view class="title">授权后即可预约</view>
+    <view class="subtitle">完善头像与昵称，开启山珍之旅</view>
+
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar-photo">
+        <i-icon name="camera" color="green" size="44" />
+      </view>
+      <view class="avatar-tip">点击选择头像</view>
+    </button>
+
+    <view class="nickname-row">
+      <text class="nickname-label">昵称</text>
+      <input type="nickname" class="nickname-input" placeholder="请输入昵称" bindinput="onNickInput" />
+    </view>
+
+    <button class="btn btn-primary confirm" bindtap="onConfirm" disabled="{{loading}}">
+      {{loading ? '登录中…' : '确认授权'}}
+    </button>
+    <view class="privacy">授权即表示同意《用户隐私保护指引》，我们仅用于展示你的预约信息</view>
+  </view>
+</view>

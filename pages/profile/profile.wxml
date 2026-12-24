@@ -1,0 +1,73 @@
+<view class="page profile-page">
+  <!-- 用户信息卡 -->
+  <view class="user-hero">
+    <view class="hero-deco"></view>
+    <view class="user-inner" wx:if="{{userInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/services/leaf.png'}}" mode="aspectFill" />
+      <view class="user-meta">
+        <view class="nickname">{{userInfo.nickName}}</view>
+        <view class="user-sub">山里三鲜 · 尊享会员</view>
+      </view>
+      <view wx:if="{{isAdmin}}" class="admin-badge">管理员</view>
+    </view>
+    <view class="user-inner guest" wx:else bindtap="openAuth">
+      <view class="avatar guest-avatar"><i-icon name="user" color="white" size="52" /></view>
+      <view class="user-meta">
+        <view class="nickname">点击授权登录</view>
+        <view class="user-sub">登录后即可预约山珍体验</view>
+      </view>
+      <i-icon name="arrow-right" color="white" size="32" />
+    </view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="container">
+    <view class="stats card">
+      <view class="stat" bindtap="goOrders">
+        <view class="stat-num">{{stats.total}}</view>
+        <view class="stat-label">全部订单</view>
+      </view>
+      <view class="stat-vline"></view>
+      <view class="stat" bindtap="goOrders">
+        <view class="stat-num green">{{stats.active}}</view>
+        <view class="stat-label">进行中</view>
+      </view>
+      <view class="stat-vline"></view>
+      <view class="stat" bindtap="goOrders">
+        <view class="stat-num orange">{{stats.completed}}</view>
+        <view class="stat-label">已完成</view>
+      </view>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="menu card">
+      <view class="menu-item" bindtap="goOrders">
+        <view class="menu-icon"><i-icon name="list" color="green" size="36" /></view>
+        <view class="menu-label">我的订单</view>
+        <view class="menu-sub">预约 · 点餐 · 团购</view>
+        <i-icon name="arrow-right" color="muted" size="30" />
+      </view>
+      <view class="menu-item" bindtap="goAddress">
+        <view class="menu-icon"><i-icon name="location" color="green" size="36" /></view>
+        <view class="menu-label">收货地址</view>
+        <i-icon name="arrow-right" color="muted" size="30" />
+      </view>
+      <view class="menu-item" bindtap="goServices">
+        <view class="menu-icon"><i-icon name="basket" color="green" size="36" /></view>
+        <view class="menu-label">服务项目</view>
+        <i-icon name="arrow-right" color="muted" size="30" />
+      </view>
+      <view class="menu-item" bindtap="goAdmin">
+        <view class="menu-icon"><i-icon name="shield" color="green" size="36" /></view>
+        <view class="menu-label">管理后台</view>
+        <view class="menu-tag" wx:if="{{isAdmin}}">管理员</view>
+        <i-icon name="arrow-right" color="muted" size="30" />
+      </view>
+    </view>
+
+    <view class="logout" wx:if="{{userInfo}}" bindtap="logout">退出登录</view>
+    <view class="version">山里三鲜 · 原生态珍稀山里食材</view>
+  </view>
+
+  <auth-modal show="{{showAuth}}" bind:close="closeAuth" bind:success="onLoginSuccess" />
+</view>

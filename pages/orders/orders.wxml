@@ -1,0 +1,61 @@
+<view class="page orders-page">
+  <!-- 三类订单切换 -->
+  <view class="type-tabs">
+    <view class="type-tab {{tab === 'appointment' ? 'on' : ''}}" bindtap="switchTab" data-tab="appointment">预约</view>
+    <view class="type-tab {{tab === 'order' ? 'on' : ''}}" bindtap="switchTab" data-tab="order">点餐</view>
+    <view class="type-tab {{tab === 'group' ? 'on' : ''}}" bindtap="switchTab" data-tab="group">团购</view>
+  </view>
+
+  <!-- 预约订单 -->
+  <block wx:if="{{tab === 'appointment'}}">
+    <view class="list" wx:if="{{appointments.length > 0}}">
+      <view class="card" wx:for="{{appointments}}" wx:key="_id">
+        <view class="card-head">
+          <view class="card-title"><i-icon name="calendar" color="green" size="32" /><text>{{item.serviceName}}</text></view>
+          <view class="status status-{{item.status}}">{{apptStatus[item.status]}}</view>
+        </view>
+        <view class="card-meta"><i-icon name="clock" color="muted" size="26" /><text>{{item.date}} {{item.timeSlot}}</text></view>
+        <view class="card-foot"><text class="tiny">{{item.createTimeStr}}</text></view>
+      </view>
+    </view>
+    <empty wx:else title="暂无预约" desc="去预约一段山珍体验吧" />
+  </block>
+
+  <!-- 点餐订单 -->
+  <block wx:if="{{tab === 'order'}}">
+    <view class="list" wx:if="{{orders.length > 0}}">
+      <view class="card" wx:for="{{orders}}" wx:key="_id">
+        <view class="card-head">
+          <view class="card-title"><i-icon name="basket" color="green" size="32" /><text>{{item.orderNo}}</text></view>
+          <view class="status status-{{item.status}}">{{orderStatus[item.status]}}</view>
+        </view>
+        <view class="card-items">
+          <text wx:for="{{item.items}}" wx:key="dishId" wx:for-item="it">{{it.name}}×{{it.qty}}<text wx:if="{{index < item.items.length - 1}}">、</text></text>
+        </view>
+        <view class="card-foot">
+          <text class="tiny">{{item.sourceText}} · {{item.createTimeStr}}</text>
+          <text class="total">¥{{item.totalPrice}}</text>
+        </view>
+      </view>
+    </view>
+    <empty wx:else title="暂无点餐订单" desc="去点一桌山野美味吧" />
+  </block>
+
+  <!-- 团购订单 -->
+  <block wx:if="{{tab === 'group'}}">
+    <view class="list" wx:if="{{groupOrders.length > 0}}">
+      <view class="card" wx:for="{{groupOrders}}" wx:key="_id">
+        <view class="card-head">
+          <view class="card-title"><i-icon name="package" color="green" size="32" /><text>{{item.grouponTitle}}</text></view>
+          <view class="status status-{{item.status}}">{{groupStatus[item.status]}}</view>
+        </view>
+        <view class="card-meta"><i-icon name="location" color="muted" size="26" /><text>{{item.receiverAddress}}</text></view>
+        <view class="card-foot">
+          <text class="tiny">×{{item.qty}} · {{item.createTimeStr}}</text>
+          <text class="total">¥{{item.amount}}<text class="tiny" wx:if="{{item.deliveryFee}}">（含运费¥{{item.deliveryFee}}）</text></text>
+        </view>
+      </view>
+    </view>
+    <empty wx:else title="暂无团购订单" desc="去拼一单山里好物吧" />
+  </block>
+</view>

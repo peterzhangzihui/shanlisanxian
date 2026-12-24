@@ -1,0 +1,77 @@
+.booking-page { padding: 0 28rpx 60rpx; }
+
+/* 步骤条 */
+.steps { display: flex; align-items: center; padding: 40rpx 40rpx 32rpx; }
+.step { display: flex; flex-direction: column; align-items: center; font-size: 22rpx; color: #9A9A9A; }
+.step-dot {
+  width: 48rpx; height: 48rpx; border-radius: 50%; background: #E6E6E6; color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center; font-size: 24rpx; font-weight: 700; margin-bottom: 8rpx;
+}
+.step.active { color: #2F6B4F; }
+.step.active .step-dot { background: #2F6B4F; }
+.step-line { flex: 1; height: 2rpx; background: #E6E6E6; margin: -24rpx 20rpx 0; }
+
+.section { padding-top: 8rpx; }
+.section-head { margin: 12rpx 4rpx 24rpx; }
+
+/* 服务选择 */
+.pick-list { display: flex; flex-direction: column; }
+.pick-item {
+  position: relative; display: flex; background: #FFFFFF; border-radius: 20rpx;
+  padding: 18rpx; margin-bottom: 20rpx; box-shadow: var(--shadow);
+  border: 2rpx solid transparent;
+}
+.pick-item.selected { border-color: #2F6B4F; }
+.pick-img { width: 150rpx; height: 130rpx; border-radius: 12rpx; flex-shrink: 0; background: #F0F4F0; }
+.pick-info { flex: 1; min-width: 0; padding: 4rpx 20rpx; }
+.pick-name { font-size: 28rpx; font-weight: 700; color: #2B2B2B; }
+.pick-desc { font-size: 22rpx; color: #9A9A9A; margin-top: 6rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-price { font-size: 30rpx; font-weight: 700; color: #D9A05B; margin-top: 10rpx; }
+.yuan { font-size: 22rpx; }
+.check {
+  position: absolute; right: 18rpx; top: 18rpx;
+  width: 40rpx; height: 40rpx; border-radius: 50%; background: #2F6B4F;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* 日期网格 */
+.date-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16rpx; }
+.date-item {
+  background: #FFFFFF; border-radius: 16rpx; padding: 22rpx 0; text-align: center;
+  box-shadow: var(--shadow); border: 2rpx solid transparent;
+}
+.date-item.selected { background: #2F6B4F; border-color: #2F6B4F; }
+.date-week { font-size: 22rpx; color: #9A9A9A; }
+.date-day { font-size: 42rpx; font-weight: 700; color: #2B2B2B; line-height: 1.2; margin: 6rpx 0; }
+.date-month { font-size: 20rpx; color: #9A9A9A; }
+.date-item.selected .date-week, .date-item.selected .date-day, .date-item.selected .date-month { color: #FFFFFF; }
+
+/* 时段 */
+.summary { padding: 28rpx; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14rpx; }
+.summary-label { font-size: 26rpx; color: #9A9A9A; }
+.summary-value { font-size: 28rpx; color: #2B2B2B; font-weight: 600; }
+.slot-title { margin: 8rpx 0 20rpx; }
+.slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16rpx; }
+.slot {
+  background: #F7F8F5; border-radius: 14rpx; padding: 20rpx 0; text-align: center;
+  border: 2rpx solid transparent;
+}
+.slot.selected { background: #E8F0E9; border-color: #2F6B4F; }
+.slot.full { opacity: 0.5; }
+.slot-time { font-size: 30rpx; font-weight: 700; color: #2B2B2B; }
+.slot.selected .slot-time { color: #2F6B4F; }
+.slot-rest { font-size: 20rpx; color: #9A9A9A; margin-top: 6rpx; }
+
+.notice {
+  display: flex; align-items: flex-start; background: #FBEFD9; border-radius: 16rpx;
+  padding: 20rpx 24rpx; margin-top: 24rpx;
+}
+.notice text { font-size: 22rpx; color: #9A7538; margin-left: 12rpx; line-height: 1.6; }
+
+/* 底部按钮 */
+.bottom-btn { margin-top: 36rpx; }
+.btn-row { display: flex; margin-top: 32rpx; }
+.btn-row .prev { flex: 1; margin-right: 20rpx; }
+.btn-row .next { flex: 2; }
+.btn.disabled, .bottom-btn.disabled { background: #D8D8D8 !important; color: #FFFFFF !important; }

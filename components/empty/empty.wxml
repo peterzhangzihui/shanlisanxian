@@ -1,0 +1,8 @@
+<view class="empty">
+  <view class="empty-icon">
+    <image src="/images/icons/ticket-muted.svg" mode="aspectFit" />
+  </view>
+  <view class="empty-title">{{title}}</view>
+  <view wx:if="{{desc}}" class="empty-desc">{{desc}}</view>
+  <slot />
+</view>
