@@ -7,7 +7,7 @@
 .addr-name-row { display: flex; align-items: center; }
 .addr-name { font-size: 30rpx; font-weight: 700; color: var(--ink); }
 .addr-phone { font-size: 26rpx; color: var(--ink2); margin-left: 16rpx; }
-.default-tag { font-size: 20rpx; color: var(--green); background: var(--green-pale); padding: 4rpx 12rpx; border-radius: 20rpx; margin-left: 16rpx; }
+.default-tag { font-size: 24rpx; color: var(--green); background: var(--green-pale); padding: 4rpx 12rpx; border-radius: 20rpx; margin-left: 16rpx; }
 .addr-detail { font-size: 24rpx; color: var(--ink3); margin-top: 10rpx; line-height: 1.5; }
 .addr-ops { display: flex; }
 .op { width: 64rpx; height: 64rpx; display: flex; align-items: center; justify-content: center; }

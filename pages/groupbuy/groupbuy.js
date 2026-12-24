@@ -35,11 +35,6 @@ Page({
   },
 
   onShow() {
-    if (!auth.isLoggedIn()) {
-      wx.showToast({ title: '请先登录', icon: 'none' })
-      setTimeout(() => wx.switchTab({ url: '/pages/profile/profile' }), 600)
-      return
-    }
     // 刷新默认地址
     cloud.getAddresses().then(list => {
       const def = list.find(a => a.isDefault) || list[0] || null
@@ -81,6 +76,7 @@ Page({
 
   submitJoin() {
     const { current, qty, defaultAddress, deliveryFee } = this.data
+    if (!auth.ensureLogin()) return
     if (!defaultAddress) {
       wx.showToast({ title: '请先选择收货地址', icon: 'none' })
       return

@@ -15,7 +15,7 @@
 .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18rpx; }
 .total { font-size: 30rpx; font-weight: 700; color: var(--orange); }
 
-.status { font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 100rpx; font-weight: 600; }
+.status { font-size: 24rpx; padding: 6rpx 16rpx; border-radius: 100rpx; font-weight: 600; }
 .status-pending { color: #B87A2E; background: #FBEFD9; }
 .status-confirmed { color: var(--green); background: var(--green-pale); }
 .status-completed { color: var(--green-light); background: #EDF2EC; }

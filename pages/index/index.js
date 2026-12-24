@@ -4,8 +4,7 @@ const auth = require('../../utils/auth.js')
 Page({
   data: {
     services: [],
-    config: {},
-    showAuth: false
+    config: {}
   },
 
   onLoad() {
@@ -23,7 +22,6 @@ Page({
   },
 
   goBooking() {
-    if (!auth.isLoggedIn()) { this.setData({ showAuth: true }); return }
     getApp().globalData.pendingServiceId = ''
     wx.switchTab({ url: '/pages/booking/booking' })
   },
@@ -34,15 +32,7 @@ Page({
 
   goService(e) {
     const id = e.currentTarget.dataset.id
-    if (!auth.isLoggedIn()) { this.setData({ showAuth: true }); return }
     getApp().globalData.pendingServiceId = id
-    wx.switchTab({ url: '/pages/booking/booking' })
-  },
-
-  closeAuth() { this.setData({ showAuth: false }) },
-  onLoginSuccess() {
-    this.setData({ showAuth: false })
-    getApp().globalData.pendingServiceId = ''
     wx.switchTab({ url: '/pages/booking/booking' })
   }
 })

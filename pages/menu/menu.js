@@ -27,13 +27,6 @@ Page({
     this.loadCart()
   },
 
-  onShow() {
-    if (!auth.isLoggedIn()) {
-      wx.showToast({ title: '请先登录', icon: 'none' })
-      setTimeout(() => wx.switchTab({ url: '/pages/profile/profile' }), 600)
-    }
-  },
-
   pickCat(e) {
     this.setData({ activeCat: e.currentTarget.dataset.id }, () => this.applyFilter())
   },
@@ -93,6 +86,7 @@ Page({
   submit() {
     const { cartList, cartAmount, remark, source } = this.data
     if (!cartList.length) return
+    if (!auth.ensureLogin()) return
     const user = auth.getUserInfo() || {}
     wx.showLoading({ title: '下单中' })
     cloud.submitOrder({

@@ -1,8 +1,7 @@
 const cloud = require('../../utils/cloud.js')
-const auth = require('../../utils/auth.js')
 
 Page({
-  data: { services: [], showAuth: false },
+  data: { services: [] },
 
   onLoad() { this.loadData() },
   onPullDownRefresh() {
@@ -17,11 +16,6 @@ Page({
   },
 
   goBook(e) {
-    if (!auth.isLoggedIn()) {
-      wx.showToast({ title: '请先登录', icon: 'none' })
-      wx.switchTab({ url: '/pages/profile/profile' })
-      return
-    }
     const id = e.currentTarget.dataset.id
     getApp().globalData.pendingServiceId = id
     wx.switchTab({ url: '/pages/booking/booking' })

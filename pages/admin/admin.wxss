@@ -8,7 +8,7 @@
 .ov-stats { display: flex; margin-top: 32rpx; }
 .ov-stat { flex: 1; text-align: center; }
 .ov-num { font-size: 44rpx; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
-.ov-label { font-size: 22rpx; color: #B7D0BD; margin-top: 6rpx; }
+.ov-label { font-size: 24rpx; color: #B7D0BD; margin-top: 6rpx; }
 
 .seg-scroll { white-space: nowrap; margin: 0 28rpx; margin-top: -20rpx; position: relative; z-index: 2; }
 .seg { display: inline-flex; min-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 16rpx; padding: 8rpx; box-shadow: var(--shadow); }
@@ -28,14 +28,14 @@
 .a-user { display: flex; align-items: center; }
 .a-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; background: #F0F4F0; margin-right: 16rpx; }
 .a-name { font-size: 28rpx; font-weight: 700; color: #2B2B2B; }
-.a-service { font-size: 22rpx; color: #9A9A9A; margin-top: 4rpx; }
-.status { font-size: 22rpx; padding: 6rpx 14rpx; border-radius: 100rpx; }
+.a-service { font-size: 24rpx; color: #9A9A9A; margin-top: 4rpx; }
+.status { font-size: 24rpx; padding: 6rpx 14rpx; border-radius: 100rpx; }
 .status-pending { color: #B87A2E; background: #FBEFD9; }
 .status-confirmed { color: #2F6B4F; background: #E8F0E9; }
 .status-completed { color: #8BA888; background: #EDF2EC; }
 .status-cancelled { color: #9A9A9A; background: #F0F0F0; }
 .a-detail { display: flex; justify-content: space-between; align-items: center; margin-top: 18rpx; font-size: 24rpx; color: #6B6B6B; }
-.a-time { font-size: 20rpx; color: #B0B0B0; }
+.a-time { font-size: 24rpx; color: #B0B0B0; }
 .a-actions { display: flex; margin-top: 20rpx; }
 .act { font-size: 24rpx; padding: 12rpx 24rpx; border-radius: 100rpx; margin-right: 14rpx; }
 .act-confirm { background: #2F6B4F; color: #FFFFFF; }
@@ -49,10 +49,10 @@
 .s-img { width: 130rpx; height: 110rpx; border-radius: 12rpx; background: #F0F4F0; flex-shrink: 0; }
 .s-info { flex: 1; min-width: 0; padding-left: 20rpx; }
 .s-name { font-size: 28rpx; font-weight: 700; color: #2B2B2B; }
-.s-meta { font-size: 22rpx; color: #9A9A9A; margin-top: 8rpx; }
+.s-meta { font-size: 24rpx; color: #9A9A9A; margin-top: 8rpx; }
 .s-ops { display: flex; }
 .s-op { width: 60rpx; height: 60rpx; display: flex; align-items: center; justify-content: center; }
-.s-tip { font-size: 22rpx; color: #9A9A9A; line-height: 1.6; margin-top: 20rpx; text-align: center; }
+.s-tip { font-size: 24rpx; color: #9A9A9A; line-height: 1.6; margin-top: 20rpx; text-align: center; }
 
 /* 编辑弹窗 */
 .mask { position: fixed; inset: 0; z-index: 1000; background: rgba(20,32,26,0.5); display: flex; align-items: flex-end; }
