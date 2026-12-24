@@ -27,5 +27,5 @@
 .rec-row text { margin-left: 12rpx; }
 
 .rec-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 24rpx; }
-.rec-time { font-size: 22rpx; color: #B0B0B0; }
+.rec-time { font-size: 24rpx; color: #B0B0B0; }
 .cancel-btn { font-size: 24rpx; color: #C05B4B; padding: 10rpx 24rpx; border: 1rpx solid #EAD3CF; border-radius: 100rpx; }

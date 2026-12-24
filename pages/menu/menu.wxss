@@ -5,7 +5,7 @@
   padding: 24rpx 28rpx; color: #fff; flex-shrink: 0;
 }
 .shop-name { font-size: 34rpx; font-weight: 800; letter-spacing: 2rpx; }
-.shop-slogan { font-size: 22rpx; opacity: .8; margin-top: 6rpx; }
+.shop-slogan { font-size: 24rpx; opacity: .8; margin-top: 6rpx; }
 
 .menu-body { flex: 1; display: flex; overflow: hidden; }
 .cats { width: 168rpx; background: #fff; flex-shrink: 0; }
@@ -20,11 +20,11 @@
 .dish-img { width: 140rpx; height: 140rpx; border-radius: 12rpx; flex-shrink: 0; background: #F0F4F0; }
 .dish-info { flex: 1; min-width: 0; padding-left: 20rpx; display: flex; flex-direction: column; }
 .dish-name { font-size: 30rpx; font-weight: 700; color: var(--ink); }
-.dish-desc { font-size: 22rpx; color: var(--ink3); margin-top: 6rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dish-desc { font-size: 24rpx; color: var(--ink3); margin-top: 6rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dish-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
 .dish-price { font-size: 34rpx; font-weight: 700; color: var(--orange); }
-.yuan { font-size: 22rpx; }
-.unit { font-size: 20rpx; color: var(--ink3); font-weight: 400; }
+.yuan { font-size: 24rpx; }
+.unit { font-size: 24rpx; color: var(--ink3); font-weight: 400; }
 
 .stepper { display: flex; align-items: center; }
 .step-btn {
@@ -36,7 +36,7 @@
   width: 52rpx; height: 52rpx; border-radius: 50%; background: var(--green); color: #fff;
   display: flex; align-items: center; justify-content: center; font-size: 34rpx; font-weight: 600;
 }
-.list-end { text-align: center; font-size: 22rpx; color: var(--ink3); padding: 20rpx 0 30rpx; }
+.list-end { text-align: center; font-size: 24rpx; color: var(--ink3); padding: 20rpx 0 30rpx; }
 
 /* 悬浮购物车 */
 .cart-bar {
@@ -49,11 +49,11 @@
 .cart-icon { position: relative; width: 68rpx; height: 68rpx; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
 .cart-badge {
   position: absolute; right: -8rpx; top: -6rpx; min-width: 32rpx; height: 32rpx; border-radius: 16rpx;
-  background: var(--orange); color: #fff; font-size: 20rpx; display: flex; align-items: center; justify-content: center; padding: 0 6rpx;
+  background: var(--orange); color: #fff; font-size: 24rpx; display: flex; align-items: center; justify-content: center; padding: 0 6rpx;
 }
 .cart-info { margin-left: 16rpx; color: #fff; }
 .cart-total { font-size: 32rpx; font-weight: 700; }
-.cart-tip { font-size: 20rpx; opacity: .8; }
+.cart-tip { font-size: 24rpx; opacity: .8; }
 .cart-go { font-size: 28rpx; font-weight: 700; color: #fff; background: rgba(255,255,255,.18); padding: 16rpx 36rpx; border-radius: 40rpx; }
 .cart-go.active { background: var(--orange); }
 

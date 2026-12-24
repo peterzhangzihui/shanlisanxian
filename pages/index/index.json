@@ -1,7 +1,6 @@
 {
   "navigationBarTitleText": "山里三鲜",
   "usingComponents": {
-    "i-icon": "/components/icon/icon",
-    "auth-modal": "/components/auth-modal/auth-modal"
+    "i-icon": "/components/icon/icon"
   }
 }

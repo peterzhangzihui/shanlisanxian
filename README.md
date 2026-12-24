@@ -144,7 +144,7 @@ wx.setStorageSync('_local_is_admin', true)
 │   ├── icons/        页面图标（SVG）
 │   └── services/     服务示例图（PNG）
 ├── cloudfunctions/   8 个云函数 + 种子数据说明
-└── .gen-*.js         图标/示例图生成脚本（可删除）
+└── .gen-*.cjs        图标/示例图生成脚本（可删除）
 ```
 
 ## 待补充的业务信息

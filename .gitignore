@@ -11,3 +11,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# 本地工具与修复脚本
+.codebuddy/

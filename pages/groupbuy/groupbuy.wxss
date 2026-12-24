@@ -11,17 +11,17 @@
 .g-price-row { display: flex; align-items: baseline; margin-top: 14rpx; }
 .g-price { font-size: 44rpx; font-weight: 800; color: var(--orange); }
 .yuan { font-size: 26rpx; }
-.unit { font-size: 22rpx; color: var(--ink3); font-weight: 400; }
+.unit { font-size: 24rpx; color: var(--ink3); font-weight: 400; }
 .g-origin { font-size: 24rpx; color: var(--ink3); text-decoration: line-through; margin-left: 16rpx; }
 
 .g-progress { margin-top: 20rpx; }
 .g-bar { height: 14rpx; background: #EDEDEA; border-radius: 7rpx; overflow: hidden; }
 .g-fill { height: 100%; background: linear-gradient(90deg, #D9A05B, #E8B979); border-radius: 7rpx; }
-.g-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10rpx; font-size: 22rpx; color: var(--ink3); }
+.g-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10rpx; font-size: 24rpx; color: var(--ink3); }
 .g-left { color: var(--orange); font-weight: 600; }
 
 .g-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 20rpx; }
-.g-delivery { display: flex; align-items: center; font-size: 22rpx; color: var(--ink3); }
+.g-delivery { display: flex; align-items: center; font-size: 24rpx; color: var(--ink3); }
 .g-delivery text { margin-left: 6rpx; }
 .g-join { height: 72rpx; padding: 0 40rpx; font-size: 26rpx; }
 
@@ -55,7 +55,7 @@
 .amount-row { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 0; }
 .amount-row text { font-size: 28rpx; color: var(--ink); }
 .amount { font-size: 40rpx !important; font-weight: 800; color: var(--orange) !important; }
-.amount-tip { font-size: 22rpx; color: var(--ink3); font-weight: 400; margin-left: 8rpx; }
+.amount-tip { font-size: 24rpx; color: var(--ink3); font-weight: 400; margin-left: 8rpx; }
 
 .join-submit { height: 88rpx; margin-top: 8rpx; }
-.join-tip { text-align: center; font-size: 22rpx; color: var(--ink3); margin-top: 16rpx; }
+.join-tip { text-align: center; font-size: 24rpx; color: var(--ink3); margin-top: 16rpx; }

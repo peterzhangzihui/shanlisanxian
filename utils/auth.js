@@ -40,4 +40,12 @@ function checkAdmin() {
   })
 }
 
-module.exports = { getUserInfo, isLoggedIn, setUserInfo, logout, doLogin, checkAdmin }
+// 登录拦截：未登录时提示并跳转「我的」完成授权，返回 false
+function ensureLogin(tip) {
+  if (isLoggedIn()) return true
+  wx.showToast({ title: tip || '请先登录', icon: 'none' })
+  setTimeout(() => { wx.switchTab({ url: '/pages/profile/profile' }) }, 600)
+  return false
+}
+
+module.exports = { getUserInfo, isLoggedIn, setUserInfo, logout, doLogin, checkAdmin, ensureLogin }

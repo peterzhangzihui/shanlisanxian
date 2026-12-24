@@ -62,7 +62,7 @@ view, text, image, button, input, textarea { box-sizing: border-box; }
   margin-top: 6rpx;
 }
 .eyebrow {
-  font-size: 22rpx;
+  font-size: 24rpx;
   letter-spacing: 4rpx;
   color: var(--green);
   font-weight: 600;
@@ -106,7 +106,7 @@ view, text, image, button, input, textarea { box-sizing: border-box; }
   align-items: center;
   padding: 6rpx 16rpx;
   border-radius: 100rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.4;
 }
 .tag-green { background: var(--green-pale); color: var(--green); }
@@ -124,7 +124,7 @@ view, text, image, button, input, textarea { box-sizing: border-box; }
 
 /* ---------- 通用文字 ---------- */
 .muted { color: var(--ink-2); }
-.tiny { font-size: 22rpx; color: var(--ink-3); }
+.tiny { font-size: 24rpx; color: var(--ink-3); }
 .bold { font-weight: 700; }
 .green { color: var(--green); }
 .orange { color: var(--orange); }

@@ -22,11 +22,6 @@ Page({
   },
 
   onShow() {
-    if (!auth.isLoggedIn()) {
-      wx.showToast({ title: '请先登录', icon: 'none' })
-      setTimeout(() => wx.switchTab({ url: '/pages/profile/profile' }), 600)
-      return
-    }
     // 读取从首页/服务页带入的预选服务（switchTab 无法带参）
     const pendingId = getApp().globalData.pendingServiceId
     if (pendingId) {
@@ -132,6 +127,7 @@ Page({
   submit() {
     const { serviceId, date, timeSlot, selectedService } = this.data
     if (!serviceId || !date || !timeSlot || !this.data.canSubmit) return
+    if (!auth.ensureLogin()) return
     const info = this.data.slotList.find(s => s.t === timeSlot)
     if (!info || info.full) {
       wx.showToast({ title: '该时段不可预约', icon: 'none' })

@@ -11,7 +11,7 @@
 .img { width: 100%; height: 100%; background: #F0F4F0; }
 .img-tag {
   position: absolute; left: 24rpx; top: 24rpx;
-  background: #D9A05B; color: #FFFFFF; font-size: 22rpx;
+  background: #D9A05B; color: #FFFFFF; font-size: 24rpx;
   padding: 6rpx 18rpx; border-radius: 100rpx; font-weight: 600;
 }
 .body { padding: 28rpx; }
@@ -26,6 +26,6 @@
 
 .tip {
   display: flex; align-items: center; justify-content: center;
-  font-size: 22rpx; color: #9A9A9A; margin-top: 12rpx; padding: 0 40rpx;
+  font-size: 24rpx; color: #9A9A9A; margin-top: 12rpx; padding: 0 40rpx;
 }
 .tip text { margin-left: 8rpx; }

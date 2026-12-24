@@ -20,7 +20,7 @@
   margin-right: 20rpx;
 }
 .brand-name { font-size: 30rpx; font-weight: 700; color: #2B2B2B; }
-.brand-slogan { font-size: 22rpx; color: #8BA888; margin-top: 2rpx; }
+.brand-slogan { font-size: 24rpx; color: #8BA888; margin-top: 2rpx; }
 .close { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; }
 
 .title { font-size: 38rpx; font-weight: 700; color: #2B2B2B; margin-top: 40rpx; }
@@ -35,7 +35,7 @@
 .avatar-btn::after { border: none; }
 .avatar { width: 128rpx; height: 128rpx; border-radius: 50%; background: #F0F4F0; }
 .avatar-photo { display: flex; align-items: center; justify-content: center; border: 2rpx dashed #B7D0BD; }
-.avatar-tip { font-size: 22rpx; color: #9A9A9A; margin-top: 12rpx; }
+.avatar-tip { font-size: 24rpx; color: #9A9A9A; margin-top: 12rpx; }
 
 .nickname-row {
   display: flex; align-items: center;
@@ -46,4 +46,4 @@
 .nickname-input { flex: 1; font-size: 28rpx; color: #2B2B2B; }
 
 .confirm { width: 100%; }
-.privacy { font-size: 20rpx; color: #B0B0B0; text-align: center; margin-top: 24rpx; line-height: 1.6; }
+.privacy { font-size: 24rpx; color: #B0B0B0; text-align: center; margin-top: 24rpx; line-height: 1.6; }

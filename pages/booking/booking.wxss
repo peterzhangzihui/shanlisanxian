@@ -2,7 +2,7 @@
 
 /* 步骤条 */
 .steps { display: flex; align-items: center; padding: 40rpx 40rpx 32rpx; }
-.step { display: flex; flex-direction: column; align-items: center; font-size: 22rpx; color: #9A9A9A; }
+.step { display: flex; flex-direction: column; align-items: center; font-size: 24rpx; color: #9A9A9A; }
 .step-dot {
   width: 48rpx; height: 48rpx; border-radius: 50%; background: #E6E6E6; color: #FFFFFF;
   display: flex; align-items: center; justify-content: center; font-size: 24rpx; font-weight: 700; margin-bottom: 8rpx;
@@ -25,9 +25,9 @@
 .pick-img { width: 150rpx; height: 130rpx; border-radius: 12rpx; flex-shrink: 0; background: #F0F4F0; }
 .pick-info { flex: 1; min-width: 0; padding: 4rpx 20rpx; }
 .pick-name { font-size: 28rpx; font-weight: 700; color: #2B2B2B; }
-.pick-desc { font-size: 22rpx; color: #9A9A9A; margin-top: 6rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-desc { font-size: 24rpx; color: #9A9A9A; margin-top: 6rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pick-price { font-size: 30rpx; font-weight: 700; color: #D9A05B; margin-top: 10rpx; }
-.yuan { font-size: 22rpx; }
+.yuan { font-size: 24rpx; }
 .check {
   position: absolute; right: 18rpx; top: 18rpx;
   width: 40rpx; height: 40rpx; border-radius: 50%; background: #2F6B4F;
@@ -41,9 +41,9 @@
   box-shadow: var(--shadow); border: 2rpx solid transparent;
 }
 .date-item.selected { background: #2F6B4F; border-color: #2F6B4F; }
-.date-week { font-size: 22rpx; color: #9A9A9A; }
+.date-week { font-size: 24rpx; color: #9A9A9A; }
 .date-day { font-size: 42rpx; font-weight: 700; color: #2B2B2B; line-height: 1.2; margin: 6rpx 0; }
-.date-month { font-size: 20rpx; color: #9A9A9A; }
+.date-month { font-size: 24rpx; color: #9A9A9A; }
 .date-item.selected .date-week, .date-item.selected .date-day, .date-item.selected .date-month { color: #FFFFFF; }
 
 /* 时段 */
@@ -61,13 +61,13 @@
 .slot.full { opacity: 0.5; }
 .slot-time { font-size: 30rpx; font-weight: 700; color: #2B2B2B; }
 .slot.selected .slot-time { color: #2F6B4F; }
-.slot-rest { font-size: 20rpx; color: #9A9A9A; margin-top: 6rpx; }
+.slot-rest { font-size: 24rpx; color: #9A9A9A; margin-top: 6rpx; }
 
 .notice {
   display: flex; align-items: flex-start; background: #FBEFD9; border-radius: 16rpx;
   padding: 20rpx 24rpx; margin-top: 24rpx;
 }
-.notice text { font-size: 22rpx; color: #9A7538; margin-left: 12rpx; line-height: 1.6; }
+.notice text { font-size: 24rpx; color: #9A7538; margin-left: 12rpx; line-height: 1.6; }
 
 /* 底部按钮 */
 .bottom-btn { margin-top: 36rpx; }
